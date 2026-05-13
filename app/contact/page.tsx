@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, Suspense } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, Camera, Users, MessageSquare, Sparkles, ChevronDown, CheckCircle2, XCircle, Loader2, TrendingUp } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, Camera, Share2, MessageSquare, Sparkles, ChevronDown, CheckCircle2, XCircle, Loader2, TrendingUp } from 'lucide-react';
 import { sendContactEmail } from './actions';
 import { useSearchParams } from 'next/navigation';
 import { generateAIMessage } from './ai-generator';
@@ -77,15 +77,15 @@ function ContactFormContent() {
 
     if (subjectParam) {
       setFormData(prev => ({ ...prev, subject: subjectParam }));
-      
+
       // If we have intent/source, simulate AI typing
       if (intentParam || sourceParam) {
         setIsAiTyping(true);
         const aiMessage = generateAIMessage(subjectParam, intentParam || '', sourceParam || '');
-        
+
         let i = 0;
         setFormData(prev => ({ ...prev, message: '' }));
-        
+
         const typeInterval = setInterval(() => {
           setFormData(prev => ({ ...prev, message: aiMessage.slice(0, i) }));
           i++;
@@ -116,7 +116,7 @@ function ContactFormContent() {
       const result = await sendContactEmail(formData);
       if (result.success) {
         setStatus({ type: 'success', message: 'Magic sent! We will get back to you within 24 hours.' });
-        
+
         // Save to localStorage for future autofill
         localStorage.setItem('bm_contact_autofill', JSON.stringify({
           name: formData.name,
@@ -174,10 +174,21 @@ function ContactFormContent() {
           <div className="mt-16">
             <p className="text-[10px] font-bold uppercase tracking-widest text-white/30 mb-6">Follow Our Journey</p>
             <div className="flex gap-4">
-              {[<Camera key="ig" size={20} />, <Users key="li" size={20} />, <MessageSquare key="tw" size={20} />].map((icon, i) => (
-                <button key={i} className="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center hover:border-[#D4AF37]/50 hover:bg-[#D4AF37]/10 transition-all">
-                  <div className="text-white/60 hover:text-[#D4AF37] transition-colors">{icon}</div>
-                </button>
+              {[
+                { icon: <Camera size={18} />, href: "https://www.instagram.com/brand_magicz/", label: "Instagram" },
+                { icon: <Share2 size={18} />, href: "https://www.linkedin.com/company/brandmagicz/", label: "LinkedIn" },
+                { icon: <MessageSquare size={18} />, href: "https://whatsapp.com/channel/0029VbBoCb24yltLwWZQK70v", label: "WhatsApp" }
+              ].map((social, i) => (
+                <a 
+                  key={i} 
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={social.label}
+                  className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#D4AF37] to-[#9A7D1C] flex items-center justify-center hover:scale-110 active:scale-95 transition-all shadow-lg shadow-[#D4AF37]/20 group"
+                >
+                  <div className="text-black group-hover:scale-110 transition-transform">{social.icon}</div>
+                </a>
               ))}
             </div>
           </div>
@@ -193,31 +204,31 @@ function ContactFormContent() {
           <div className="absolute top-0 right-0 p-8 pointer-events-none opacity-10">
             <Send size={120} className="text-[#D4AF37]" />
           </div>
-          
+
           <form onSubmit={handleSubmit} className="relative z-10 space-y-6" autoComplete="on">
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Full Name</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   name="name"
                   required
                   autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                  placeholder="John Doe" 
+                  placeholder="John Doe"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all"
                 />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Business Name</label>
-                <input 
-                  type="text" 
+                <input
+                  type="text"
                   name="businessName"
                   autoComplete="organization"
                   value={formData.businessName}
                   onChange={(e) => setFormData({ ...formData, businessName: e.target.value })}
-                  placeholder="Acme Corp" 
+                  placeholder="Acme Corp"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all"
                 />
               </div>
@@ -226,27 +237,27 @@ function ContactFormContent() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Email Address</label>
-                <input 
-                  type="email" 
+                <input
+                  type="email"
                   name="email"
                   required
                   autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                  placeholder="john@example.com" 
+                  placeholder="john@example.com"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all"
                 />
               </div>
               <div className="space-y-2">
                 <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Mobile Number</label>
-                <input 
-                  type="tel" 
+                <input
+                  type="tel"
                   name="phone"
                   required
                   autoComplete="tel"
                   value={formData.phone}
                   onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                  placeholder="+91 98765 43210" 
+                  placeholder="+91 98765 43210"
                   className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all"
                 />
               </div>
@@ -302,7 +313,7 @@ function ContactFormContent() {
                   {isAiTyping ? 'AI Generating...' : 'AI Suggestions'}
                 </div>
               </div>
-              
+
               {/* Message Suggestions */}
               <div className="flex flex-wrap gap-2 mb-2 min-h-[40px]">
                 <AnimatePresence mode="wait">
@@ -328,19 +339,19 @@ function ContactFormContent() {
               </div>
 
               <div className="relative">
-                <textarea 
+                <textarea
                   rows={5}
                   required
                   disabled={isAiTyping}
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Tell us about your brand goals..." 
+                  placeholder="Tell us about your brand goals..."
                   className={`w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all resize-none ${isAiTyping ? 'opacity-70 border-[#D4AF37]/30 shadow-[0_0_15px_rgba(212,175,55,0.1)]' : ''}`}
                 />
                 {isAiTyping && (
-                   <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#D4AF37] flex flex-col items-center gap-2">
-                     <Loader2 className="animate-spin" size={24} />
-                   </div>
+                  <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 text-[#D4AF37] flex flex-col items-center gap-2">
+                    <Loader2 className="animate-spin" size={24} />
+                  </div>
                 )}
               </div>
             </div>
@@ -352,9 +363,8 @@ function ContactFormContent() {
                   initial={{ opacity: 0, y: -10 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
-                  className={`flex items-center gap-3 p-4 rounded-xl text-sm font-bold ${
-                    status.type === 'success' ? 'bg-green-500/10 text-green-500 border border-green-500/20' : 'bg-red-500/10 text-red-500 border border-red-500/20'
-                  }`}
+                  className={`flex items-center gap-3 p-4 rounded-xl text-sm font-bold ${status.type === 'success' ? 'bg-green-500/10 text-green-500 border border-green-500/20' : 'bg-red-500/10 text-red-500 border border-red-500/20'
+                    }`}
                 >
                   {status.type === 'success' ? <CheckCircle2 size={18} /> : <XCircle size={18} />}
                   {status.message}
@@ -362,7 +372,7 @@ function ContactFormContent() {
               )}
             </AnimatePresence>
 
-            <button 
+            <button
               disabled={isSubmitting || isAiTyping}
               className="w-full py-5 rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#9A7D1C] text-black font-black text-sm uppercase tracking-[0.2em] hover:scale-[1.02] active:scale-[0.98] transition-all shadow-[0_10px_30px_rgba(212,175,55,0.2)] disabled:opacity-50 disabled:cursor-not-allowed"
             >
@@ -405,7 +415,7 @@ export default function ContactPage() {
 
       <Suspense fallback={
         <div className="min-h-[500px] flex items-center justify-center">
-           <Loader2 className="animate-spin text-[#D4AF37]" size={40} />
+          <Loader2 className="animate-spin text-[#D4AF37]" size={40} />
         </div>
       }>
         <ContactFormContent />

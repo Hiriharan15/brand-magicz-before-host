@@ -1,8 +1,17 @@
+'use client';
+
 import Link from 'next/link';
 import Image from 'next/image';
 import { Sparkles } from 'lucide-react';
+import { useEffect } from 'react';
 
 export default function NotFound() {
+  useEffect(() => {
+    // Hide Navbar and Footer on 404 page
+    document.body.classList.add('is-404');
+    return () => document.body.classList.remove('is-404');
+  }, []);
+
   return (
     <main className="relative min-h-screen w-full flex flex-col items-center justify-center overflow-hidden">
       {/* Brand Logo */}

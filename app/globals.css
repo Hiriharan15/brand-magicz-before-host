@@ -19,6 +19,12 @@ body {
   color: var(--foreground);
 }
 
+/* Hide Nav/Footer on 404 */
+body.is-404 nav, 
+body.is-404 footer {
+  display: none !important;
+}
+
 /* ── Luxury shimmer for text ── */
 @keyframes shimmer-gold {
   0%   { background-position: -200% center; }
