@@ -38,6 +38,7 @@ jobs:
           port: 21
           local-dir: ./out/
           server-dir: ./public_html/
+          state-name: .ftp-deploy-sync-state.json # Helps track progress
           exclude: |
             **/.git*
             **/.git*/**
