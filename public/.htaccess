@@ -1,6 +1,12 @@
 # Standard Next.js Static Export .htaccess
 Options -Indexes
 RewriteEngine On
+RewriteBase /
 
-# Custom 404 Page
-ErrorDocument 404 /404.html
+# Handle Next.js 404 routing
+ErrorDocument 404 /404/index.html
+
+# Fallback for missing files
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ /404/index.html [L]
