@@ -3,24 +3,215 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  --gold: #D4AF37;
+  --gold-light: #F0D060;
+  --gold-dark: #9A7D1C;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-inter);
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ── Luxury shimmer for text ── */
+@keyframes shimmer-gold {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+.shimmer-gold {
+  background: linear-gradient(
+    90deg,
+    #D4AF37 0%,
+    #F5E17A 30%,
+    #AA8C2C 50%,
+    #F5E17A 70%,
+    #D4AF37 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer-gold 10s linear infinite;
+}
+
+/* ── Particle / sparkle float ── */
+@keyframes particle-float {
+  0%   { transform: translateY(0px)  rotate(0deg) scale(1);   opacity: 1; }
+  50%  { transform: translateY(-24px) rotate(180deg) scale(1.15); opacity: 0.7; }
+  100% { transform: translateY(0px)  rotate(360deg) scale(1); opacity: 1; }
+}
+.particle-float { animation: particle-float 8s ease-in-out infinite; }
+
+/* ── Glowing orb pulse ── */
+@keyframes orb-pulse {
+  0%, 100% { opacity: 0.18; transform: scale(1);   }
+  50%       { opacity: 0.32; transform: scale(1.12); }
+}
+.orb-pulse { animation: orb-pulse 9s ease-in-out infinite; }
+
+/* ── Slow golden ring rotate ── */
+@keyframes ring-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.ring-spin     { animation: ring-spin 32s linear infinite; will-change: transform; }
+.ring-spin-rev { animation: ring-spin 26s linear infinite reverse; will-change: transform; }
+
+/* ── Favicon orbit ── */
+@keyframes orbit {
+  from { transform: rotate(0deg) translateX(var(--orbit-r, 140px)) rotate(0deg); }
+  to   { transform: rotate(360deg) translateX(var(--orbit-r, 140px)) rotate(-360deg); }
+}
+
+/* ── Hero text slide-in ── */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Section fade-in reveal ── */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Marquee ── */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 22s linear infinite; }
+.animate-marquee:hover { animation-play-state: paused; }
+
+/* ── Card hover lift ── */
+.card-lift {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+              box-shadow 0.4s ease;
+}
+.card-lift:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 30px 60px -12px rgba(212,175,55,0.18);
+}
+
+/* ── Gold glow button ── */
+.btn-gold-glow {
+  position: relative;
+  overflow: hidden;
+}
+.btn-gold-glow::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,255,255,0.35), transparent 60%);
+  pointer-events: none;
+}
+.btn-gold-glow:hover {
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.1), 0 6px 16px rgba(212,175,55,0.25);
+}
+
+/* ── Dashed ring spin used around collage ── */
+@keyframes dash-spin {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -200; }
+}
+
+/* ── Respect user's motion preferences ── */
+@media (prefers-reduced-motion: reduce) {
+  .shimmer-gold    { animation: none; background-position: 0 center; }
+  .particle-float  { animation: none; }
+  .orb-pulse       { animation: none; opacity: 0.18; }
+  .ring-spin,
+  .ring-spin-rev   { animation: none; }
+  .animate-marquee { animation: none; }
+}
+
+/* ══════════════════════════════════════
+   BLOG PROSE — renders TipTap HTML
+══════════════════════════════════════ */
+.blog-prose {
+  color: #a3a3a3; /* neutral-400 */
+  font-size: 1.125rem;
+  line-height: 1.8;
+  max-width: 72ch;
+}
+.blog-prose h1 { font-size: 2.25rem; font-weight: 900; letter-spacing: -0.04em; margin: 2rem 0 1rem; line-height: 1.1; color: #ffffff; }
+.blog-prose h2 { font-size: 1.75rem; font-weight: 900; letter-spacing: -0.03em; margin: 2rem 0 1rem; line-height: 1.2; color: #ffffff; }
+.blog-prose h3 { font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; margin: 1.5rem 0 0.75rem; line-height: 1.3; color: #ffffff; }
+.blog-prose p  { margin: 0 0 1.25rem; }
+.blog-prose strong { font-weight: 800; color: #ffffff; }
+.blog-prose em { font-style: italic; color: #e5e5e5; }
+.blog-prose s  { text-decoration: line-through; color: #737373; }
+.blog-prose a.blog-link {
+  color: #D4AF37;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color 0.2s;
+}
+.blog-prose a.blog-link:hover { color: #9A7D1C; }
+.blog-prose blockquote {
+  border-left: 4px solid #D4AF37;
+  padding: 0.5rem 1.25rem;
+  margin: 1.5rem 0;
+  background: #111111;
+  border-radius: 0 12px 12px 0;
+  color: #d4d4d4;
+  font-style: italic;
+}
+.blog-prose ul { list-style: disc; padding-left: 1.5rem; margin: 1rem 0 1.25rem; }
+.blog-prose ol { list-style: decimal; padding-left: 1.5rem; margin: 1rem 0 1.25rem; }
+.blog-prose li { margin-bottom: 0.4rem; }
+.blog-prose hr { border: none; border-top: 1px solid #262626; margin: 2.5rem 0; }
+.blog-prose code {
+  background: #171717;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  padding: 0.1em 0.45em;
+  font-size: 0.875em;
+  font-family: 'Courier New', monospace;
+  color: #D4AF37;
+}
+.blog-prose pre {
+  background: #050505;
+  border-radius: 12px;
+  padding: 1.25rem;
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+.blog-prose pre code { background: none; border: none; color: #f5f5f5; padding: 0; }
+.blog-prose img.blog-image {
+  width: 100%;
+  border-radius: 16px;
+  margin: 1.5rem 0;
+  object-fit: cover;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+}
+
+/* TipTap editor placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: #737373;
+  pointer-events: none;
+  float: left;
+  height: 0;
+}
+
+/* Rich editor content styling (in admin dark mode) */
+.rich-editor-content p { margin-bottom: 0.75rem; color: #e5e5e5; }
+.rich-editor-content h1, .rich-editor-content h2, .rich-editor-content h3 { font-weight: 900; color: #fff; margin: 1rem 0 0.5rem; letter-spacing: -0.03em; }
+.rich-editor-content h1 { font-size: 1.5rem; }
+.rich-editor-content h2 { font-size: 1.25rem; }
+.rich-editor-content h3 { font-size: 1.1rem; }
+.rich-editor-content a { color: #D4AF37; text-decoration: underline; }
+.rich-editor-content blockquote { border-left: 3px solid #D4AF37; padding-left: 1rem; color: #a3a3a3; font-style: italic; margin: 0.75rem 0; }
+.rich-editor-content ul { list-style: disc; padding-left: 1.25rem; margin: 0.5rem 0; }
+.rich-editor-content ol { list-style: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+.rich-editor-content img { max-width: 100%; border-radius: 8px; margin: 0.5rem 0; }
+.rich-editor-content code { background: rgba(255,255,255,0.1); border-radius: 4px; padding: 0.1em 0.4em; font-size: 0.875em; color: #D4AF37; }
+

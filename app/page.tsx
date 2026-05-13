@@ -1,65 +1,220 @@
-import Image from "next/image";
+'use client';
+import { motion, useScroll, useTransform } from 'framer-motion';
+import Link from 'next/link';
+import HeroCollage from '@/components/ui/HeroCollage';
+import ValueProposition from '@/components/ui/ValueProposition';
+import AuthorityMarquee from '@/components/ui/AuthorityMarquee';
+import LogicInfographic from '@/components/ui/LogicInfographic';
+import WorkShowcase from '@/components/ui/WorkShowcase';
+import ServiceBlueprint from '@/components/ui/ServiceBlueprint';
+import BrandMasterSection from '@/components/ui/BrandMasterSection';
+import Testimonials from '@/components/ui/Testimonials';
+import FaqSection from '@/components/ui/FaqSection';
+import StrategicPartnerships from '@/components/ui/StrategicPartnerships';
+import { useRef } from 'react';
+
+const GOLD = '#D4AF37';
+const GOLD_DARK = '#9A7D1C';
+
+/* ── Shared section entrance variants ── */
+export const sectionVariants = {
+  hidden: { opacity: 0, y: 60 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
+const stagger = (delay = 0) => ({
+  initial: { opacity: 0, y: 36 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.7, delay, ease: [0.22, 1, 0.36, 1] as const },
+});
+
 
 export default function Home() {
+  const heroRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: heroRef, offset: ['start start', 'end start'] });
+  const heroOpacity = useTransform(scrollYProgress, [0, 0.6], [1, 0]);
+  const heroY = useTransform(scrollYProgress, [0, 0.6], [0, -60]);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <main className="min-h-screen text-neutral-900 overflow-x-hidden"
+      style={{ background: 'linear-gradient(180deg,#0a0806 0%,#0f0d0a 18%,#ffffff 44%)' }}>
+
+      {/* ══════════════════════════════════════════
+          1. LUXURY HERO — deep dark → white gradient
+      ══════════════════════════════════════════ */}
+      <section
+        ref={heroRef}
+        className="relative w-full min-h-screen flex items-center pt-28 pb-20 overflow-hidden"
+      >
+        {/* ── Clean minimal background — pure CSS, zero DOM shapes ── */}
+        <div
+          className="absolute inset-0 pointer-events-none"
+          style={{
+            background: `
+              radial-gradient(ellipse 55% 50% at 78% 40%, rgba(212,175,55,0.13) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 35% at 15% 75%, rgba(212,175,55,0.07) 0%, transparent 65%)
+            `,
+          }}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+
+        <motion.div
+          style={{ opacity: heroOpacity, y: heroY }}
+          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-10 w-full grid lg:grid-cols-2 gap-8 lg:gap-6 items-center relative z-10"
+        >
+          {/* ── LEFT: Copy ── */}
+          <div className="flex flex-col items-start text-left lg:pr-8">
+
+            {/* Badge */}
+            <motion.div {...stagger(0)} className="mb-7">
+              <span
+                className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.18em]"
+                style={{
+                  background: 'linear-gradient(135deg,#D4AF37,#9A7D1C)',
+                  color: '#fff',
+                  boxShadow: '0 0 30px rgba(212,175,55,0.35)',
+                }}
+              >
+                ✦ LOGIC MAKES MAGICZ.
+              </span>
+            </motion.div>
+
+            {/* Headline */}
+            <motion.h1
+              {...stagger(0.09)}
+              className="text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold tracking-tight leading-[1.04] mb-6"
+              style={{ color: '#fff' }}
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              Branding is <br />
+              not decoration.<br />
+              <span className="shimmer-gold">Psychological <br />
+                Logic Creation.</span>
+            </motion.h1>
+
+            {/* Sub-copy */}
+            <motion.p
+              {...stagger(0.18)}
+              className="text-base sm:text-lg leading-relaxed mb-9 max-w-xl"
+              style={{ color: 'rgba(255,255,255,0.62)' }}
             >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+              We’re the end-to-end creative squad that’s absolutely crazy about turning your brand into an audience magnet.
+            </motion.p>
+
+            {/* CTAs */}
+            <motion.div {...stagger(0.27)} className="flex flex-wrap gap-3 mb-11">
+              <Link
+                href="/contact?subject=Brand%20Identity&source=homepage"
+                id="hero-cta-primary"
+                className="btn-gold-glow inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm text-black transition-all hover:scale-[1.04] active:scale-95"
+                style={{
+                  background: `linear-gradient(135deg,${GOLD} 0%,#F0D060 50%,${GOLD_DARK} 100%)`,
+                  boxShadow: `0 4px 14px rgba(212,175,55,0.25)`,
+                }}
+              >
+                Free Consultation Call
+              </Link>
+              <Link
+                href="/packages"
+                id="hero-cta-secondary"
+                className="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-sm transition-all hover:scale-[1.04] active:scale-95"
+                style={{
+                  border: `1.5px solid rgba(212,175,55,0.4)`,
+                  color: 'rgba(255,255,255,0.85)',
+                  background: 'rgba(255,255,255,0.06)',
+                  backdropFilter: 'blur(12px)',
+                }}
+              >
+                explore service package ✦
+              </Link>
+            </motion.div>
+
+            {/* Stats */}
+            <motion.div
+              {...stagger(0.36)}
+              className="flex flex-wrap items-center gap-5 sm:gap-8"
+            >
+              {[
+                { value: '30+', label: 'Visionary Brands' },
+                { value: '10x', label: 'Avg. ROI' },
+                { value: '3', label: 'Ecosystems' },
+              ].map((stat, i) => (
+                <div key={i} className="flex items-center gap-5 sm:gap-8">
+                  {i > 0 && <div className="h-8 w-px" style={{ background: 'rgba(212,175,55,0.25)' }} />}
+                  <div>
+                    <p
+                      className="text-2xl sm:text-3xl font-extrabold leading-none"
+                      style={{ color: i === 0 ? GOLD : '#fff' }}
+                    >
+                      {stat.value}
+                    </p>
+                    <p className="text-xs font-medium mt-1" style={{ color: 'rgba(255,255,255,0.4)' }}>
+                      {stat.label}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+          </div>
+
+          {/* ── RIGHT: Collage ── */}
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.7, delay: 0.12, ease: 'easeOut' }}
+            className="relative w-full h-full self-stretch min-h-[420px] lg:min-h-0 mt-10 lg:mt-0"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+            <HeroCollage />
+          </motion.div>
+        </motion.div>
+
+        {/* Scroll hint */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4 }}
+          className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        >
+          <span className="text-[10px] uppercase tracking-[0.2em]" style={{ color: 'rgba(212,175,55,0.5)' }}>
+            scroll
+          </span>
+          <motion.div
+            animate={{ y: [0, 8, 0] }}
+            transition={{ duration: 1.4, repeat: Infinity }}
+            className="w-px h-8"
+            style={{ background: 'linear-gradient(to bottom, rgba(212,175,55,0.5), transparent)' }}
+          />
+        </motion.div>
+      </section>
+
+      {/* ══ 2. Authority Marquee ══ */}
+      <AuthorityMarquee />
+
+      {/* ══ 3. Value Proposition ══ */}
+      <ValueProposition />
+
+      {/* ══ 4. Work Showcase ══ */}
+      <WorkShowcase />
+
+      {/* ══ 5. Service Blueprint ══ */}
+      <ServiceBlueprint />
+
+      {/* ══ 6. Brand Master ══ */}
+      <BrandMasterSection />
+
+      {/* ══ 7. Logic Infographic ══ */}
+      <LogicInfographic />
+
+      {/* ══ 8. Testimonials ══ */}
+      <Testimonials />
+
+      {/* ══ 9. Strategic Partnerships ══ */}
+      <StrategicPartnerships />
+
+      {/* ══ 10. FAQ ══ */}
+      <FaqSection />
+    </main>
   );
 }
