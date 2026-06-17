@@ -6,9 +6,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowUpRight, Plus, Minus, Search, Sparkles, Package, X, CheckCircle2 } from 'lucide-react';
+import { ArrowUpRight, Plus, Minus, Search, Sparkles, Package, X, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CATEGORIES } from '@/lib/data/categories';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const fadeUp = (delay = 0) => ({
@@ -62,79 +63,8 @@ const SERVICE_KITS: ServiceKit[] = [
   },
 ];
 
-/* ── Full category data ── */
-const CATEGORIES = [
-  {
-    id: 'brand-strategy', number: '01', title: 'Brand Strategy',
-    subtitle: 'Foundation & direction', color: '#534AB7', colorLight: '#EEEDFE',
-    description: 'We decode audience psychology, map competitive gaps, and define the strategic positioning that makes your brand impossible to confuse with anyone else.',
-    items: ['Brand discovery & audit', 'Brand positioning statement', 'Vision, mission & values development', 'Target audience & buyer persona research', 'Competitive landscape analysis', 'Brand purpose & promise definition', 'Brand archetype mapping', 'Brand architecture strategy', 'Category & market entry strategy', 'Differentiation & value proposition strategy', 'Brand portfolio strategy', 'Pricing & perception strategy', 'Brand roadmap & rollout planning', 'Employer brand strategy'],
-    images: ['/services/services_strategy_1778543359776.png', '/services/services_accent_liquid_1778543551476.png'],
-  },
-  {
-    id: 'brand-identity', number: '02', title: 'Brand Identity Design',
-    subtitle: 'Visual & verbal identity', color: '#0F6E56', colorLight: '#E1F5EE',
-    description: 'From logos and colour systems to tone of voice and naming — we craft the complete identity toolkit that makes your brand recognisable and emotionally resonant.',
-    items: ['Logo design & logo system', 'Wordmark, lettermark & symbol variants', 'Brand colour palette', 'Typography system & typeface selection', 'Iconography & illustration style', 'Photography & imagery art direction', 'Brand pattern & texture system', 'Data visualisation style', 'Motion & animation principles', 'Brand tagline & slogan', 'Tone of voice & messaging guide', 'Brand vocabulary & lexicon', 'Naming (company, product, sub-brand)', 'Brand story & narrative', 'Brand mascot / character design', 'Brand sound & audio identity'],
-    images: ['/services/services_identity_1778543376885.png', '/services/services_accent_glass_1778543537278.png'],
-  },
-  {
-    id: 'brand-guidelines', number: '03', title: 'Brand Guidelines & Systems',
-    subtitle: 'Rules & documentation', color: '#993C1D', colorLight: '#FAECE7',
-    description: 'We build comprehensive guidelines and governance systems so every team member, vendor, and partner uses your brand exactly as it was designed.',
-    items: ['Brand standards & style guide', 'Visual identity manual', 'Brand usage do\'s & don\'ts', 'Logo usage rules & misuse examples', 'Colour & typography specification sheets', 'Photography & iconography usage rules', 'Digital brand guidelines', 'Brand asset library & management system', 'Brand governance framework'],
-    images: ['/services/services_guidelines_1778543391940.png', '/services/services_accent_arch_1778543566017.png'],
-  },
-  {
-    id: 'print-collateral', number: '04', title: 'Print & Marketing Collateral',
-    subtitle: 'Physical brand touchpoints', color: '#185FA5', colorLight: '#E6F1FB',
-    description: 'Every physical piece your audience touches should feel intentional — from business cards to trade show booths, packaging to pitch decks.',
-    items: ['Business cards & stationery', 'Brochures, catalogues & booklets', 'Flyers, posters & banners', 'Product packaging design', 'Labels & tags', 'Annual reports & company profiles', 'Presentation decks & pitch decks', 'Proposal templates', 'Invoice & document templates', 'Brand merchandise & promotional items', 'Signage & wayfinding design', 'Vehicle wrap & fleet branding', 'Trade show & exhibition booth design', 'Point-of-sale display design', 'Folder & envelope design', 'Menu design', 'Uniform & apparel branding', 'Gift bags, boxes & packaging inserts'],
-    images: ['/services/services_print_1778543405939.png', '/services/services_accent_liquid_1778543551476.png'],
-  },
-  {
-    id: 'digital-execution', number: '05', title: 'Digital Brand Execution',
-    subtitle: 'Online brand presence', color: '#854F0B', colorLight: '#FAEEDA',
-    description: 'We translate your brand into pixels — websites, apps, emails, social profiles, and motion assets that feel cohesive and conversion-ready.',
-    items: ['Website design & UX/UI', 'Landing page design', 'Web style guide & design system', 'Mobile app UI branding', 'Email template design', 'Newsletter design & layout', 'Social media profile & cover setup', 'Social media post template design', 'Social media stories & reel templates', 'Display & banner ad design', 'Infographic design', 'Motion graphics & animated brand assets', 'Explainer video & brand video production', 'Brand photography & videography direction', 'Podcast cover art & audio branding', 'Digital asset creation for paid media', 'Icon design for web & apps'],
-    images: ['/services/services_digital_1778543419493.png', '/services/services_accent_glass_1778543537278.png'],
-  },
-  {
-    id: 'brand-communication', number: '06', title: 'Brand Communication & Content',
-    subtitle: 'Messaging & storytelling', color: '#993556', colorLight: '#FBEAF0',
-    description: 'We build messaging frameworks, craft brand copy, and develop content strategies that give your brand a distinct, memorable voice.',
-    items: ['Brand copywriting & content writing', 'Brand messaging framework', 'Website copy & SEO content', 'Tagline & campaign slogan creation', 'Social media content strategy & copy', 'Press release & PR writing', 'Advertising copy (print, digital, OOH)', 'Brand manifesto writing', 'Blog & thought leadership content', 'Email marketing copy', 'Video scriptwriting', 'Pitch & investor deck narrative', 'Internal brand communication materials', 'Brand storytelling workshops'],
-    images: ['/services/services_communication_1778543444162.png', '/services/services_accent_arch_1778543566017.png'],
-  },
-  {
-    id: 'brand-experience', number: '07', title: 'Brand Experience & Activation',
-    subtitle: 'Live & environmental branding', color: '#3B6D11', colorLight: '#EAF3DE',
-    description: 'We design physical and experiential brand moments — retail interiors, event activations, pop-ups, and installations that make your brand tangible.',
-    items: ['Environmental & interior brand design', 'Retail store & showroom branding', 'Office & workspace branding', 'Event branding & activation design', 'Exhibition & trade show experience', 'Pop-up & experiential marketing design', 'Customer journey mapping', 'Branded hospitality & service experience', 'Brand launch event planning', 'Brand ambassador programme design', 'Sensory branding (scent, sound, texture)', 'Interactive & digital installation design'],
-    images: ['/services/services_experience_1778543459735.png', '/services/services_accent_liquid_1778543551476.png'],
-  },
-  {
-    id: 'rebranding', number: '08', title: 'Rebranding & Brand Refresh',
-    subtitle: 'Brand evolution & change', color: '#A32D2D', colorLight: '#FCEBEB',
-    description: 'When your brand no longer reflects who you\'ve become, we guide the transformation — from subtle refreshes to full strategic overhauls.',
-    items: ['Brand health & perception audit', 'Logo refresh & modernisation', 'Visual identity evolution', 'Brand renaming & repositioning', 'Merger & acquisition brand integration', 'Sub-brand & spin-off brand creation', 'Legacy brand revitalisation', 'Rebrand rollout & implementation plan', 'Internal change management & rebrand comms', 'Brand transition period management'],
-    images: ['/services/services_rebranding_1778543475001.png', '/services/services_accent_glass_1778543537278.png'],
-  },
-  {
-    id: 'brand-research', number: '09', title: 'Brand Research & Analytics',
-    subtitle: 'Insight & measurement', color: '#5F5E5A', colorLight: '#F1EFE8',
-    description: 'We run brand perception surveys, competitor benchmarks, and equity tracking so you always know where your brand stands and where to push next.',
-    items: ['Brand awareness & perception surveys', 'Customer insight & ethnographic research', 'Focus groups & concept testing', 'Competitor brand benchmarking', 'Brand equity measurement & tracking', 'Net Promoter Score (NPS) & loyalty research', 'Social listening & sentiment analysis', 'Brand asset testing (logo, colour, name)', 'Market segmentation research', 'Post-launch brand performance reporting', 'Share of voice & brand visibility tracking'],
-    images: ['/services/services_research_1778543486516.png', '/services/services_accent_arch_1778543566017.png'],
-  },
-  {
-    id: 'specialised', number: '10', title: 'Specialised & Emerging Services',
-    subtitle: 'Niche, personal & future-facing', color: '#534AB7', colorLight: '#EEEDFE',
-    description: 'From personal branding to Web3, healthcare to luxury — we handle specialised verticals that require industry-specific thinking and forward-looking execution.',
-    items: ['Personal branding & executive branding', 'Political & NGO brand strategy', 'Startup branding & pitch-ready identity', 'Franchise & multi-location brand systems', 'Luxury & premium brand strategy', 'D2C & e-commerce brand identity', 'AI & technology product branding', 'Healthcare & wellness brand strategy', 'Social enterprise & B-Corp branding', 'Cultural & heritage brand storytelling', 'NFT, Web3 & metaverse brand design', 'Co-branding & brand partnership strategy', 'Internal culture & employee brand activation', 'Sustainability & ESG brand communication'],
-    images: ['/services/services_specialised_1778543512931.png', '/services/services_accent_liquid_1778543551476.png'],
-  },
-];
+/* ── Full category data is imported from lib/data/categories.ts ── */
+
 
 const OBJECTIONS = [
   {
@@ -171,10 +101,10 @@ const FAQItem = ({ objection, index }: { objection: { q: string, a: string }, in
         onClick={() => setIsOpen(!isOpen)}
         className="flex w-full items-center justify-between gap-6 text-left group"
       >
-        <span className="text-xl md:text-2xl font-bold text-[#16120c] group-hover:text-[#D4AF37] transition-colors">
+        <span className="text-xl md:text-2xl font-bold text-[#0f0f0f] group-hover:text-[#ffd627] transition-colors">
           {objection.q}
         </span>
-        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/5 group-hover:bg-[#D4AF37]/10 group-hover:text-[#D4AF37] transition-colors">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-black/5 group-hover:bg-[#ffd627]/10 group-hover:text-[#ffd627] transition-colors">
           {isOpen ? <Minus className="h-5 w-5" /> : <Plus className="h-5 w-5" />}
         </span>
       </button>
@@ -206,15 +136,15 @@ export default function ServicesPage() {
 
   // AI Keyword Map for semantic search matching
   const AI_KEYWORDS: Record<string, string[]> = {
-    'brand-strategy': ['plan', 'vision', 'mission', 'positioning', 'audience', 'research', 'market', 'competitor'],
-    'brand-identity': ['logo', 'color', 'font', 'typography', 'visual', 'look', 'name', 'naming'],
-    'digital-execution': ['web', 'website', 'ecommerce', 'shopify', 'online', 'app', 'ui', 'ux', 'email', 'social', 'instagram', 'facebook', 'tiktok', 'video'],
-    'print-collateral': ['card', 'brochure', 'flyer', 'packaging', 'box', 'print', 'physical'],
-    'brand-communication': ['copy', 'writing', 'blog', 'seo', 'words', 'story', 'pr'],
+    'core-brand-strategy': ['plan', 'vision', 'mission', 'positioning', 'audience', 'research', 'market', 'competitor', 'logo', 'identity'],
+    'digital-branding': ['web', 'website', 'ecommerce', 'shopify', 'online', 'app', 'ui', 'ux', 'seo'],
+    'content-creation': ['copy', 'writing', 'blog', 'social', 'instagram', 'facebook', 'tiktok', 'video', 'story'],
+    'performance-marketing': ['ads', 'meta', 'google', 'growth', 'lead', 'conversion', 'analytics', 'cro', 'marketing'],
+    'physical-branding': ['card', 'brochure', 'flyer', 'packaging', 'box', 'print', 'physical', 'store', 'billboard'],
   };
 
   const PACKAGES = [
-    { id: 'brand-master', title: 'Brand Master Ecosystem', description: 'End-to-end premium branding & marketing retainer', color: '#D4AF37' },
+    { id: 'brand-master', title: 'Brand Master Ecosystem', description: 'End-to-end premium branding & marketing retainer', color: '#ffd627' },
     { id: 'social-scaling', title: 'Social Scaling Package', description: 'Consistent social media growth and content production', color: '#534AB7' },
     { id: 'startup-launch', title: 'Startup Launch Kit', description: 'Everything needed to launch a new brand into the market', color: '#0F6E56' },
     ...SERVICE_KITS.map(kit => ({
@@ -296,7 +226,7 @@ export default function ServicesPage() {
   };
 
   return (
-    <main className="min-h-screen text-[#16120c] overflow-x-hidden">
+    <main className="min-h-screen text-[#0f0f0f] overflow-x-hidden">
 
       {/* ══════════════════════════════════════════
           HERO — Clean white editorial (distinct from dark home page)
@@ -319,9 +249,9 @@ export default function ServicesPage() {
           {/* Giant title */}
           <motion.h1
             {...animateUp(0.06)}
-            className="mb-12 text-[clamp(4rem,12vw,12rem)] font-black leading-[0.85] tracking-tighter text-[#16120c]"
+            className="mb-12 text-[clamp(4rem,12vw,12rem)] font-black leading-[0.85] tracking-tighter text-[#0f0f0f]"
           >
-            Ser<span style={{ color: GOLD }}>v</span>ices
+            Ser<span className="shimmer-gold-dark">v</span>ices
           </motion.h1>
 
           {/* Content grid */}
@@ -344,7 +274,7 @@ export default function ServicesPage() {
                   { value: 'End-to-end', label: 'Execution' },
                 ].map((stat, i) => (
                   <div key={i}>
-                    <p className="text-2xl font-black" style={{ color: i === 0 ? GOLD : '#16120c' }}>
+                    <p className="text-2xl font-black" style={{ color: i === 0 ? GOLD : '#0f0f0f' }}>
                       {stat.value}
                     </p>
                     <p className="mt-1 text-xs font-medium text-neutral-400">{stat.label}</p>
@@ -356,8 +286,8 @@ export default function ServicesPage() {
                   href="/packages"
                   className="btn-gold-glow inline-flex items-center gap-2 rounded-full px-7 py-3 text-sm font-bold text-black transition-all hover:scale-105"
                   style={{
-                    background: `linear-gradient(135deg, ${GOLD} 0%, #F0D060 50%, #9A7D1C 100%)`,
-                    boxShadow: '0 4px 14px rgba(212,175,55,0.2)',
+                    background: `linear-gradient(135deg, ${GOLD} 0%, #ffe57a 50%, #ccab1f 100%)`,
+                    boxShadow: '0 4px 14px rgba(255, 214, 39,0.2)',
                   }}
                 >
                   Explore Plans <ArrowUpRight className="h-3.5 w-3.5" />
@@ -377,7 +307,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           MARQUEE BANNER — Massive Typography Ticker
       ══════════════════════════════════════════ */}
-      <div className="relative overflow-hidden bg-[#0a0806] py-12 md:py-20">
+      <div className="relative overflow-hidden bg-[#0f0f0f] py-12 md:py-20">
         {/* Inner shadow to blend edges */}
         <div className="pointer-events-none absolute inset-0 z-10 shadow-[inset_0_0_80px_rgba(10,8,6,1)] md:shadow-[inset_0_0_150px_rgba(10,8,6,1)]" />
 
@@ -421,14 +351,14 @@ export default function ServicesPage() {
             </p>
             <h2 className="mx-auto max-w-3xl text-3xl font-black leading-tight tracking-tight md:text-5xl lg:text-6xl">
               Everything your brand needs,{' '}
-              <span style={{ color: GOLD }}>under one roof.</span>
+              <span className="shimmer-gold-dark">under one roof.</span>
             </h2>
           </motion.div>
 
           {/* Service Recommended System / Search */}
           <motion.div {...fadeUp(0.05)} className="relative mx-auto max-w-2xl mb-12 z-50" ref={searchRef}>
             <div 
-              className={`relative flex items-center overflow-hidden rounded-full border bg-white shadow-sm transition-all duration-300 ${isSearchFocused ? 'border-[#D4AF37] ring-4 ring-[#D4AF37]/10 shadow-lg' : 'border-black/10 hover:border-black/20'}`}
+              className={`relative flex items-center overflow-hidden rounded-full border bg-white shadow-sm transition-all duration-300 ${isSearchFocused ? 'border-[#ffd627] ring-4 ring-[#ffd627]/10 shadow-lg' : 'border-black/10 hover:border-black/20'}`}
             >
               <div className="pl-6 pr-3 text-neutral-400">
                 <Search className="h-5 w-5" />
@@ -443,7 +373,7 @@ export default function ServicesPage() {
               />
               <div className="pr-2">
                 <div className="hidden md:flex items-center gap-2 rounded-full bg-neutral-100 px-3 py-1.5 text-xs font-medium text-neutral-500">
-                  <Sparkles className="h-3 w-3 text-[#D4AF37]" /> AI Suggest
+                  <Sparkles className="h-3 w-3 text-[#ffd627]" /> AI Suggest
                 </div>
               </div>
             </div>
@@ -538,153 +468,176 @@ export default function ServicesPage() {
       </section>
 
       {/* ══════════════════════════════════════════
-          DETAILED CATEGORY SECTIONS
+          ULTIMATE CATALOGUE BENTO GRID
       ══════════════════════════════════════════ */}
-      {CATEGORIES.map((cat, index) => {
-        const isEven = index % 2 === 0;
-        const isDark = index % 3 === 0;
-
-        return (
-          <section
-            key={cat.id}
-            id={cat.id}
-            className="relative overflow-hidden"
-            style={{
-              background: isDark ? '#0f0d0a' : '#ffffff',
-              borderTop: isDark ? 'none' : '1px solid #e5e5e5',
-            }}
-          >
-            <div className="mx-auto max-w-7xl px-6 py-20 md:px-12 md:py-28">
-              {/* Header row: Number + image collage + Title + Description */}
-              <div className={`grid items-start gap-10 md:gap-14 ${isEven ? 'lg:grid-cols-[1fr_1.3fr]' : 'lg:grid-cols-[1.3fr_1fr]'}`}>
-
-                {/* Column A: Number + Title + Sub-services */}
-                <div className={isEven ? 'order-1' : 'order-1 lg:order-2'}>
-                  {/* Number + dot */}
-                  <motion.div {...fadeUp(0)} className="mb-5 flex items-center gap-3">
-                    <span className="text-[64px] font-black leading-none tracking-tight md:text-[80px]"
-                      style={{ color: isDark ? `${cat.color}30` : `${cat.color}20` }}>
-                      {cat.number}
-                    </span>
-                    <div className="h-3 w-3 rounded-full" style={{ background: cat.color }} />
-                  </motion.div>
-
-                  {/* Title */}
-                  <motion.h2 {...fadeUp(0.04)}
-                    className="mb-3 text-3xl font-black leading-tight tracking-tight md:text-4xl lg:text-[2.6rem]"
-                    style={{ color: isDark ? '#fff' : '#16120c' }}
-                  >
-                    {cat.title}
-                  </motion.h2>
-
-                  <motion.p {...fadeUp(0.06)}
-                    className="mb-8 text-sm font-semibold uppercase tracking-[0.18em]"
-                    style={{ color: cat.color }}
-                  >
-                    {cat.subtitle}
-                  </motion.p>
-
-                  {/* Description */}
-                  <motion.p {...fadeUp(0.08)}
-                    className="mb-10 max-w-md text-[15px] leading-relaxed"
-                    style={{ color: isDark ? 'rgba(255,255,255,0.5)' : '#6b7280' }}
-                  >
-                    {cat.description}
-                  </motion.p>
-
-                  {/* Service items — Premium List */}
-                  <motion.div {...fadeUp(0.1)}
-                    className="grid grid-cols-1 gap-x-10 gap-y-1 sm:grid-cols-2"
-                  >
-                    {cat.items.map((item, i) => (
-                      <div key={i} className="group flex items-start gap-3 py-2.5 text-[14px] leading-relaxed transition-all duration-300"
-                        style={{
-                          color: isDark ? 'rgba(255,255,255,0.6)' : '#555',
-                          borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'}`,
-                        }}
-                      >
-                        <ArrowUpRight
-                          className="mt-[3px] h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          style={{ color: cat.color }}
-                        />
-                        <div className="w-full">
-                          <span className={`transition-colors duration-300 font-medium ${isDark ? 'group-hover:text-white' : 'group-hover:text-[#16120c]'}`}>
-                            {item}
-                          </span>
-                          <div className="grid grid-rows-[0fr] group-hover:grid-rows-[1fr] transition-all duration-300 ease-in-out">
-                            <div className="overflow-hidden">
-                              <p className="pt-2 text-[11.5px] leading-relaxed opacity-0 group-hover:opacity-100 transition-opacity duration-300 delay-100" style={{ color: isDark ? 'rgba(255,255,255,0.5)' : '#888' }}>
-                                Expert execution of {item.toLowerCase()} engineered to align with your brand's overarching architecture and drive measurable results.
-                              </p>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    ))}
-                  </motion.div>
-
-                  {/* Reach out / CTA block */}
-                  <motion.div {...fadeUp(0.14)} className="mt-10 flex flex-wrap items-center gap-4">
-                    <Link
-                      href={`/contact?subject=${encodeURIComponent(cat.title)}&source=services`}
-                      className="group flex items-center gap-3 rounded-full px-6 py-3.5 text-[13px] font-bold uppercase tracking-wider transition-all hover:-translate-y-1 hover:shadow-xl"
-                      style={{
-                        background: cat.color,
-                        color: isDark ? '#000' : '#fff',
-                        boxShadow: `0 8px 20px -6px ${cat.color}60`
-                      }}
-                    >
-                      Inquire about {cat.title}
-                      <span className="flex h-6 w-6 items-center justify-center rounded-full transition-transform group-hover:translate-x-1"
-                        style={{ background: isDark ? 'rgba(0,0,0,0.1)' : 'rgba(255,255,255,0.2)' }}>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </span>
-                    </Link>
-
-                    <span className="inline-flex items-center rounded-full px-4 py-2 text-xs font-semibold"
-                      style={{ background: isDark ? `${cat.color}15` : cat.colorLight, color: cat.color }}>
-                      {cat.items.length} services included
-                    </span>
-                  </motion.div>
+      <section className="relative overflow-hidden bg-[#0f0f0f] min-h-[100dvh] pt-24 pb-8 md:pt-32 md:pb-12 border-t border-white/5 flex flex-col">
+        <div className="mx-auto max-w-[1400px] px-6 md:px-12 w-full flex-1 flex flex-col">
+          
+          {/* Bento Grid Container */}
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 md:gap-6 flex-1 min-h-0">
+            
+            {/* COLUMN 1 */}
+            <div className="flex flex-col gap-4 md:gap-6 h-full">
+              <motion.div {...fadeUp(0)} className="flex flex-col justify-center mb-2 lg:mb-4 lg:py-4 shrink-0">
+                <div className="mb-4 md:mb-6 inline-flex w-max rounded-full border border-white/20 bg-white/5 px-4 py-1.5 text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md">
+                  Our Services
                 </div>
-
-                {/* Column B: Image collage */}
-                <motion.div
-                  {...fadeUp(0.08)}
-                  className={`relative ${isEven ? 'order-2' : 'order-2 lg:order-1'}`}
-                >
-                  <div className="grid grid-cols-2 gap-3">
-                    <div className="group relative aspect-[3/4] overflow-hidden rounded-[24px]" style={{ background: cat.colorLight }}>
-                      <Image src={cat.images[0]} alt={cat.title} fill sizes="35vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                      <div className="pointer-events-none absolute inset-0"
-                        style={{ background: `linear-gradient(180deg, transparent 50%, ${cat.color}30 100%)` }} />
-                    </div>
-                    <div className="flex flex-col gap-3">
-                      <div className="group relative aspect-square overflow-hidden rounded-[24px]" style={{ background: cat.colorLight }}>
-                        <Image src={cat.images[1]} alt={cat.title} fill sizes="25vw"
-                          className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                      </div>
-                      <div className="flex-1 rounded-[24px] p-6"
-                        style={{ background: isDark ? `${cat.color}15` : cat.colorLight, minHeight: '120px' }}>
-                        <p className="text-[11px] font-black uppercase tracking-[0.2em] mb-2" style={{ color: cat.color }}>
-                          {cat.subtitle}
-                        </p>
-                        <p className="text-sm font-bold leading-snug" style={{ color: isDark ? '#fff' : '#16120c' }}>
-                          {cat.title}
-                        </p>
-                        <p className="mt-3 text-[40px] font-black leading-none" style={{ color: `${cat.color}30` }}>
-                          {cat.number}
-                        </p>
+                <h2 className="text-3xl md:text-4xl font-black leading-tight tracking-tight text-white lg:text-5xl xl:text-6xl mb-4 md:mb-6">
+                  Ultimate <br className="hidden lg:block" />
+                  <span className="shimmer-gold">Catalogue</span>
+                </h2>
+                <p className="text-sm md:text-base leading-relaxed text-white/60 max-w-md">
+                  We deliver premium branding services with proven experience and a results-driven focus.
+                </p>
+              </motion.div>
+              
+              {/* Card 0: Core Brand Strategy */}
+              <Link href={`/services/${CATEGORIES[0].id}`} className="group relative flex w-full flex-col overflow-hidden rounded-[24px] md:rounded-[32px] border border-white/10 bg-[#1a1a1a] p-5 md:p-8 flex-1 min-h-[300px] transition-all duration-500 hover:border-[#ffd627]/30 hover:shadow-[0_0_40px_rgba(255,214,39,0.1)]">
+                <Image src={CATEGORIES[0].images[0]} alt={CATEGORIES[0].title} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+                
+                <div className="relative z-10 flex flex-col h-full">
+                  <div className="mb-auto inline-flex w-max rounded-full border border-white/20 px-3 py-1 text-[9px] md:px-4 md:py-1.5 md:text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md transition-colors duration-500 group-hover:border-[#ffd627]/50">
+                    {CATEGORIES[0].subtitle}
+                  </div>
+                  <div className="mt-auto">
+                    <h3 className="mb-2 md:mb-4 text-xl md:text-2xl font-black leading-tight text-white lg:text-3xl">
+                      {CATEGORIES[0].title}
+                    </h3>
+                    <div className="flex items-center justify-between">
+                      <p className="text-xs md:text-sm text-white/60 line-clamp-2 max-w-[80%]">
+                        {CATEGORIES[0].description}
+                      </p>
+                      <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-full border border-white/20 transition-all duration-300 group-hover:border-[#ffd627] group-hover:bg-[#ffd627] group-hover:text-black text-white">
+                        <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />
                       </div>
                     </div>
                   </div>
-                </motion.div>
-              </div>
+                </div>
+              </Link>
             </div>
-          </section>
-        );
-      })}
+
+            {/* COLUMN 2 */}
+            <div className="flex flex-col gap-4 md:gap-6 h-full">
+              {[CATEGORIES[1], CATEGORIES[2]].map((cat, idx) => (
+                <Link key={cat.id} href={`/services/${cat.id}`} className="group relative flex w-full flex-col overflow-hidden rounded-[24px] md:rounded-[32px] border border-white/10 bg-[#1a1a1a] p-5 md:p-8 flex-1 min-h-[250px] transition-all duration-500 hover:border-[#ffd627]/30 hover:shadow-[0_0_40px_rgba(255,214,39,0.1)]">
+                  <Image src={cat.images[0]} alt={cat.title} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+                  
+                  <div className="relative z-10 flex flex-col h-full">
+                    <div className="mb-auto inline-flex w-max rounded-full border border-white/20 px-3 py-1 text-[9px] md:px-4 md:py-1.5 md:text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md transition-colors duration-500 group-hover:border-[#ffd627]/50">
+                      {cat.subtitle}
+                    </div>
+                    <div className="mt-auto">
+                      <h3 className="mb-2 md:mb-4 text-xl md:text-2xl font-black leading-tight text-white lg:text-3xl">
+                        {cat.title}
+                      </h3>
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs md:text-sm text-white/60 line-clamp-2 max-w-[80%]">
+                          {cat.description}
+                        </p>
+                        <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-full border border-white/20 transition-all duration-300 group-hover:border-[#ffd627] group-hover:bg-[#ffd627] group-hover:text-black text-white">
+                          <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+            {/* COLUMN 3 */}
+            <div className="flex flex-col gap-4 md:gap-6 h-full">
+              {[CATEGORIES[3], CATEGORIES[4]].map((cat, idx) => (
+                <Link key={cat.id} href={`/services/${cat.id}`} className="group relative flex w-full flex-col overflow-hidden rounded-[24px] md:rounded-[32px] border border-white/10 bg-[#1a1a1a] p-5 md:p-8 flex-1 min-h-[250px] transition-all duration-500 hover:border-[#ffd627]/30 hover:shadow-[0_0_40px_rgba(255,214,39,0.1)]">
+                  <Image src={cat.images[0]} alt={cat.title} fill className="object-cover transition-transform duration-700 ease-out group-hover:scale-105" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10 opacity-90 transition-opacity duration-300 group-hover:opacity-100" />
+                  
+                  <div className="relative z-10 flex flex-col h-full">
+                    <div className="mb-auto inline-flex w-max rounded-full border border-white/20 px-3 py-1 text-[9px] md:px-4 md:py-1.5 md:text-[10px] font-bold uppercase tracking-widest text-white backdrop-blur-md transition-colors duration-500 group-hover:border-[#ffd627]/50">
+                      {cat.subtitle}
+                    </div>
+                    <div className="mt-auto">
+                      <h3 className="mb-2 md:mb-4 text-xl md:text-2xl font-black leading-tight text-white lg:text-3xl">
+                        {cat.title}
+                      </h3>
+                      <div className="flex items-center justify-between">
+                        <p className="text-xs md:text-sm text-white/60 line-clamp-2 max-w-[80%]">
+                          {cat.description}
+                        </p>
+                        <div className="flex h-8 w-8 md:h-10 md:w-10 shrink-0 items-center justify-center rounded-full border border-white/20 transition-all duration-300 group-hover:border-[#ffd627] group-hover:bg-[#ffd627] group-hover:text-black text-white">
+                          <ArrowUpRight className="h-4 w-4 md:h-5 md:w-5" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      {/* ══════════════════════════════════════════
+          SHOWCASE IMAGE
+      ══════════════════════════════════════════ */}
+      <section className="w-full bg-[#0f0f0f]">
+        <Image 
+          src="/services/fillup showcare.webp" 
+          alt="Brand Magicz Services Showcase" 
+          width={1920} 
+          height={1080} 
+          quality={100}
+          className="w-full h-auto object-cover"
+        />
+      </section>
+
+      {/* ══════════════════════════════════════════
+          PORTFOLIO SHOWCASE - INFINITE MARQUEE
+      ══════════════════════════════════════════ */}
+      <section className="relative bg-[#0f0f0f] py-24 md:py-32 overflow-hidden border-t border-white/5">
+        <div className="mb-16 px-6 md:px-12 max-w-7xl mx-auto">
+          <motion.div initial={{ opacity: 0 }} whileInView={{ opacity: 1 }} transition={{ duration: 1 }} viewport={{ once: true }}>
+            <h2 className="text-3xl md:text-5xl font-black tracking-tight text-white">
+              Selected <span className="shimmer-gold">Works.</span>
+            </h2>
+          </motion.div>
+        </div>
+
+        {/* Marquee Container */}
+        <div 
+          className="relative overflow-hidden w-full select-none py-4" 
+          style={{ 
+            maskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)',
+            WebkitMaskImage: 'linear-gradient(to right, transparent, black 10%, black 90%, transparent)' 
+          }}
+        >
+          <div className="animate-marquee flex gap-6 md:gap-8 w-max hover:[animation-play-state:paused]">
+            {Array.from({ length: 3 }).map((_, arrIdx) => (
+              <div key={arrIdx} className="flex gap-6 md:gap-8 pr-6 md:pr-8">
+                {[
+                  'https://images.unsplash.com/photo-1600132806370-bf17e65e942f?q=80&w=800&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1611162617474-5b21e879e113?q=80&w=800&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1542744094-24638ea0bc40?q=80&w=800&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1634084462412-b54873c0a56d?q=80&w=800&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1586717791821-3f44a563fa4c?q=80&w=800&auto=format&fit=crop',
+                  'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=800&auto=format&fit=crop',
+                ].map((img, i) => (
+                  <div key={i} className="relative w-[280px] h-[360px] md:w-[400px] md:h-[500px] rounded-[24px] overflow-hidden shrink-0 border border-white/10 bg-[#1a1a1a]">
+                    <Image 
+                      src={img} 
+                      alt="Showcase Sample" 
+                      fill 
+                      className="object-cover opacity-80 transition-opacity duration-500 hover:opacity-100" 
+                    />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
 
       {/* ══════════════════════════════════════════
           OBJECTION HANDLING
@@ -695,8 +648,8 @@ export default function ServicesPage() {
             <p className="mb-4 text-xs font-black uppercase tracking-[0.22em]" style={{ color: GOLD }}>
               Objection Handling
             </p>
-            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-[#16120c]">
-              The Logic Demands <span style={{ color: GOLD }}>Clarity.</span>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-black leading-tight tracking-tight text-[#0f0f0f]">
+              The Logic Demands <span className="shimmer-gold-dark">Clarity.</span>
             </h2>
           </motion.div>
 
@@ -711,7 +664,7 @@ export default function ServicesPage() {
       {/* ══════════════════════════════════════════
           BOTTOM CTA
       ══════════════════════════════════════════ */}
-      <section className="relative overflow-hidden bg-[#0a0806] px-6 py-24 md:px-12 md:py-40">
+      <section className="relative overflow-hidden bg-[#0f0f0f] px-6 py-24 md:px-12 md:py-40">
         {/* Ambient gold glow */}
         <div
           className="pointer-events-none absolute left-1/2 top-1/2 h-[500px] w-[500px] -translate-x-1/2 -translate-y-1/2 rounded-full opacity-[0.15] blur-[100px] md:h-[800px] md:w-[1000px]"
@@ -731,7 +684,7 @@ export default function ServicesPage() {
           </motion.p>
           <motion.div {...fadeUp(0.18)}>
             <Link href="/contact?subject=Brand%20Identity&source=services"
-              className="group relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-4 md:px-10 md:py-5 text-sm font-bold uppercase tracking-widest text-[#0a0806] transition-all hover:scale-105 active:scale-95"
+              className="group relative inline-flex items-center justify-center overflow-hidden rounded-full px-8 py-4 md:px-10 md:py-5 text-sm font-bold uppercase tracking-widest text-[#0f0f0f] transition-all hover:scale-105 active:scale-95"
               style={{ background: GOLD, boxShadow: `0 0 40px -10px ${GOLD}` }}
             >
               <span className="relative z-10 flex items-center gap-3">
@@ -746,7 +699,7 @@ export default function ServicesPage() {
       </section>
 
       {/* Footer stat */}
-      <div className="border-t border-white/5 bg-[#0a0806] px-6 py-10 text-center">
+      <div className="border-t border-white/5 bg-[#0f0f0f] px-6 py-10 text-center">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-white/30">
           135+ services across 10 categories — branding strategy & execution
         </p>
@@ -782,7 +735,7 @@ export default function ServicesPage() {
               <p className="text-[10px] font-black uppercase tracking-[0.2em] mb-4" style={{ color: activeKit.color }}>
                 Premium Service Bundle
               </p>
-              <h3 className="text-3xl font-black text-[#16120c] mb-4 whitespace-pre-line leading-tight">
+              <h3 className="text-3xl font-black text-[#0f0f0f] mb-4 whitespace-pre-line leading-tight">
                 {activeKit.title}
               </h3>
               <p className="text-sm text-neutral-600 mb-8 leading-relaxed">

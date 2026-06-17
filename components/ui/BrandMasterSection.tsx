@@ -5,7 +5,7 @@ import { brandMasterPackage } from '@/app/packages/data';
 
 export default function BrandMasterSection() {
   return (
-    <section className="py-32 bg-[#0a0806] relative overflow-hidden">
+    <section className="py-32 bg-[#0f0f0f] relative overflow-hidden">
       {/* Background Ambience */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#FFD500]/5 rounded-full blur-[120px] pointer-events-none" />
       
@@ -28,7 +28,7 @@ export default function BrandMasterSection() {
             className="text-5xl md:text-7xl font-black tracking-tight text-white leading-tight mb-6"
           >
             One Package. <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFD500] to-[#F5E17A]">Infinite Dominance.</span>
+            <span className="shimmer-gold">Infinite Dominance.</span>
           </motion.h2>
           <motion.p
             initial={{ opacity: 0 }}
@@ -80,14 +80,23 @@ export default function BrandMasterSection() {
               <div className="flex flex-col sm:flex-row gap-4 w-full lg:w-auto">
                 <button 
                    onClick={() => window.location.href = '/contact?subject=Brand%20Master&intent=elite-partnership&source=homepage'}
-                   className="px-12 py-5 rounded-2xl bg-gradient-to-r from-[#FFD500] to-[#E5A800] text-black font-black text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-all shadow-xl shadow-[#FFD500]/20 flex items-center justify-center gap-3"
+                   className="px-12 py-5 rounded-full text-black font-black text-sm uppercase tracking-widest hover:scale-[1.04] active:scale-95 transition-all flex items-center justify-center gap-3"
+                   style={{
+                     background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+                     boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+                   }}
                 >
                   <Sparkles size={18} />
                   {brandMasterPackage.cta}
                 </button>
                 <button 
                    onClick={() => window.location.href = '/packages'}
-                   className="px-12 py-5 rounded-2xl bg-white/5 border border-white/10 text-white font-bold text-sm hover:bg-white/10 transition-all flex items-center justify-center"
+                   className="px-12 py-5 rounded-full border text-white font-bold text-sm hover:scale-[1.04] active:scale-95 transition-all flex items-center justify-center"
+                   style={{
+                     borderColor: 'rgba(255, 214, 39, 0.4)',
+                     background: 'rgba(255, 255, 255, 0.06)',
+                     backdropFilter: 'blur(12px)',
+                   }}
                 >
                   View Tiered Plans
                 </button>

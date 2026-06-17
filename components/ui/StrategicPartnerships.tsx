@@ -5,7 +5,7 @@ import { useState } from 'react';
 import { ArrowUpRight, Loader2, CheckCircle2 } from 'lucide-react';
 import { sendContactEmail } from '@/app/contact/actions';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 
 const fadeUp = (delay = 0) => ({
   initial: { opacity: 0, y: 28 },
@@ -68,13 +68,13 @@ export default function StrategicPartnerships() {
         />
       </div>
       
-      <div className="relative z-10 mx-auto max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-12 rounded-[40px] bg-[#0a0806] p-10 shadow-2xl md:p-16 border border-white/5">
+      <div className="relative z-10 mx-auto max-w-7xl flex flex-col lg:flex-row items-center justify-between gap-12 rounded-[40px] bg-[#0f0f0f] p-10 shadow-2xl md:p-16 border border-white/5">
         <div className="max-w-xl text-center lg:text-left flex-1">
           <motion.p {...fadeUp(0)} className="mb-3 text-xs font-black uppercase tracking-[0.2em]" style={{ color: GOLD }}>
             Strategic Partnerships
           </motion.p>
           <motion.h3 {...fadeUp(0.05)} className="mb-4 text-3xl font-black leading-tight tracking-tight text-white md:text-4xl lg:text-5xl">
-            Want to invest in <span style={{ color: GOLD }}>Brand Magicz?</span>
+            Want to invest in <span className="shimmer-gold">Brand Magicz?</span>
           </motion.h3>
           <motion.p {...fadeUp(0.1)} className="text-base leading-relaxed text-neutral-400 md:text-lg">
             We are opening limited opportunities for strategic investors who align with our vision of engineering elite brands. Submit your details below and we will be in touch.
@@ -126,8 +126,11 @@ export default function StrategicPartnerships() {
               <button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="group relative inline-flex items-center justify-center overflow-hidden rounded-xl w-full py-4 text-sm font-bold uppercase tracking-widest text-[#0a0806] transition-all hover:scale-[1.02] active:scale-[0.98] mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
-                style={{ background: GOLD, boxShadow: `0 0 20px -5px ${GOLD}` }}
+                className="group relative inline-flex items-center justify-center overflow-hidden rounded-full w-full py-4 text-sm font-bold uppercase tracking-widest text-black transition-all hover:scale-[1.04] active:scale-95 mt-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                style={{ 
+                  background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)', 
+                  boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)' 
+                }}
               >
                 <span className="relative z-10 flex items-center gap-3">
                   {isSubmitting ? (

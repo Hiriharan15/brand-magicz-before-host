@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Image from 'next/image';
 import { Sparkles } from 'lucide-react';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 
 /* Each card bobs at a different speed/phase so they never sync */
 const CARD_FLOAT = [
@@ -25,8 +25,8 @@ export default function HeroCollage() {
         <div
           className="w-12 h-12 rounded-full flex items-center justify-center"
           style={{
-            background: 'linear-gradient(135deg,#D4AF37 0%,#9A7D1C 100%)',
-            boxShadow: '0 8px 28px rgba(212,175,55,0.5)',
+            background: 'linear-gradient(135deg,#ffd627 0%,#ccab1f 100%)',
+            boxShadow: '0 8px 28px rgba(255, 214, 39,0.5)',
           }}
         >
           <Sparkles className="w-5 h-5 text-white" />
@@ -41,7 +41,7 @@ export default function HeroCollage() {
         style={{
           bottom: '18%', right: '-6px',
           background: GOLD,
-          boxShadow: '0 0 18px rgba(212,175,55,0.7)',
+          boxShadow: '0 0 18px rgba(255, 214, 39,0.7)',
         }}
       />
 
@@ -53,8 +53,8 @@ export default function HeroCollage() {
         style={{
           bottom: '-8%', left: '38%',
           background: 'rgba(255,255,255,0.93)',
-          border: '1.5px solid rgba(212,175,55,0.3)',
-          boxShadow: '0 8px 28px rgba(212,175,55,0.15)',
+          border: '1.5px solid rgba(255, 214, 39,0.3)',
+          boxShadow: '0 8px 28px rgba(255, 214, 39,0.15)',
           backdropFilter: 'blur(12px)',
         }}
       >
@@ -114,7 +114,7 @@ export default function HeroCollage() {
               <div className="absolute bottom-0 inset-x-0 p-3">
                 <span style={{
                   color: GOLD, background: 'rgba(0,0,0,0.6)',
-                  backdropFilter: 'blur(8px)', border: '1px solid rgba(212,175,55,0.22)',
+                  backdropFilter: 'blur(8px)', border: '1px solid rgba(255, 214, 39,0.22)',
                   borderRadius: 999, padding: '3px 11px',
                   fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em',
                 }}>
@@ -151,7 +151,7 @@ export default function HeroCollage() {
               <div className="absolute inset-0 flex items-end p-3">
                 <span style={{
                   color: GOLD, background: 'rgba(0,0,0,0.6)',
-                  backdropFilter: 'blur(8px)', border: '1px solid rgba(212,175,55,0.22)',
+                  backdropFilter: 'blur(8px)', border: '1px solid rgba(255, 214, 39,0.22)',
                   borderRadius: 999, padding: '3px 11px',
                   fontSize: 9, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.12em',
                 }}>
@@ -174,9 +174,9 @@ export default function HeroCollage() {
             style={{
               borderRadius: 28,
               marginTop: '6%',
-              background: 'linear-gradient(160deg,#D4AF37 0%,#E3CD78 55%,#ede9d0 100%)',
-              borderColor: 'rgba(212,175,55,0.15)',
-              boxShadow: '0 32px 80px rgba(212,175,55,0.25), 0 0 0 1px rgba(212,175,55,0.1)',
+              background: 'linear-gradient(160deg,#ffd627 0%,#E3CD78 55%,#ede9d0 100%)',
+              borderColor: 'rgba(255, 214, 39,0.15)',
+              boxShadow: '0 32px 80px rgba(255, 214, 39,0.25), 0 0 0 1px rgba(255, 214, 39,0.1)',
             }}
             animate={{ y: CARD_FLOAT[2].y }}
             transition={{ duration: CARD_FLOAT[2].dur, repeat: Infinity, ease: 'easeInOut', delay: CARD_FLOAT[2].delay }}

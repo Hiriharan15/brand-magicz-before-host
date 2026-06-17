@@ -2,7 +2,7 @@
 import { motion } from 'framer-motion';
 import { Brain, Clapperboard, TrendingUp } from 'lucide-react';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 
 const STEPS = [
   {
@@ -57,7 +57,7 @@ export default function LogicInfographic() {
       {/* Background texture */}
       <div
         className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at top right, rgba(212,175,55,0.05) 0%, transparent 60%)' }}
+        style={{ background: 'radial-gradient(ellipse at top right, rgba(255, 214, 39,0.05) 0%, transparent 60%)' }}
       />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -95,7 +95,7 @@ export default function LogicInfographic() {
           {/* Connecting line (desktop) */}
           <div
             className="hidden md:block absolute top-16 left-0 right-0 h-px z-0"
-            style={{ background: 'linear-gradient(90deg,#D4AF37,rgba(180,180,180,0.4),#111)' }}
+            style={{ background: 'linear-gradient(90deg,#ffd627,rgba(180,180,180,0.4),#111)' }}
           />
 
           {STEPS.map((step, i) => (
@@ -105,14 +105,14 @@ export default function LogicInfographic() {
               whileHover={{ y: -10, scale: 1.02, transition: { duration: 0.3 } }}
               className={`relative z-10 rounded-3xl p-8 md:p-10 flex flex-col gap-6 border transition-shadow duration-500 group ${
                 step.color === 'yellow'
-                  ? 'border-[#AA8C2C] shadow-[0_20px_40px_rgba(212,175,55,0.3)]'
+                  ? 'border-[#ccab1f] shadow-[0_20px_40px_rgba(255, 214, 39,0.3)]'
                   : step.color === 'black'
                   ? 'bg-neutral-900 border-neutral-800 shadow-xl'
-                  : 'bg-white border-gray-100 shadow-md hover:border-[#D4AF37]/30 hover:shadow-[0_15px_30px_rgba(212,175,55,0.1)]'
+                  : 'bg-white border-gray-100 shadow-md hover:border-[#ffd627]/30 hover:shadow-[0_15px_30px_rgba(255, 214, 39,0.1)]'
               }`}
               style={
                 step.color === 'yellow'
-                  ? { background: 'linear-gradient(135deg,#D4AF37 0%,#AA8C2C 100%)' }
+                  ? { background: 'linear-gradient(135deg,#ffd627 0%,#ccab1f 100%)' }
                   : undefined
               }
             >
@@ -135,7 +135,7 @@ export default function LogicInfographic() {
                       ? 'bg-white/20'
                       : step.color === 'black'
                       ? 'bg-white/10'
-                      : 'bg-[#D4AF37]/5 border border-[#D4AF37]/20'
+                      : 'bg-[#ffd627]/5 border border-[#ffd627]/20'
                   }`}
                 >
                   <step.icon
@@ -154,8 +154,8 @@ export default function LogicInfographic() {
                     step.color === 'yellow'
                       ? 'text-white/90'
                       : step.color === 'black'
-                      ? 'text-[#D4AF37]'
-                      : 'text-[#D4AF37]'
+                      ? 'text-[#ffd627]'
+                      : 'text-[#ffd627]'
                   }`}
                 >
                   {step.phase}

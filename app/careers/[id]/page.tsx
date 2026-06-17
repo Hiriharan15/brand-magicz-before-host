@@ -15,10 +15,10 @@ export default async function JobDetailPage({ params }: { params: Promise<{ id: 
 
   if (!job) {
     return (
-      <div className="min-h-screen bg-[#0a0806] flex items-center justify-center">
+      <div className="min-h-screen bg-[#0f0f0f] flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-bold mb-4 text-white">Job Not Found</h1>
-          <Link href="/careers" className="text-[#D4AF37] hover:underline">Back to Careers</Link>
+          <Link href="/careers" className="text-[#ffd627] hover:underline">Back to Careers</Link>
         </div>
       </div>
     );

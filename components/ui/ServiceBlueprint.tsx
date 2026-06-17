@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import Link from 'next/link';
 import { ArrowUpRight, Brain, LayoutTemplate, Sparkles, Rocket, TrendingUp } from 'lucide-react';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 
 const SERVICES = [
   {
@@ -43,7 +43,7 @@ export default function ServiceBlueprint() {
     <section className="py-24 bg-white relative overflow-hidden">
       {/* BG texture */}
       <div className="absolute inset-0 pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse at bottom left, rgba(212,175,55,0.05) 0%, transparent 55%)' }} />
+        style={{ background: 'radial-gradient(ellipse at bottom left, rgba(255, 214, 39,0.05) 0%, transparent 55%)' }} />
 
       <div className="max-w-[90rem] mx-auto px-0 md:px-12">
         {/* Header */}
@@ -66,7 +66,7 @@ export default function ServiceBlueprint() {
               className="text-5xl md:text-6xl font-extrabold tracking-tight text-neutral-900 leading-tight mb-6"
             >
               Engineering{' '}
-              <span className="shimmer-gold">The Magic.</span>
+              <span className="shimmer-gold-dark">The Magic.</span>
             </motion.h2>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -86,8 +86,13 @@ export default function ServiceBlueprint() {
           >
             <Link
               href="/services"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border font-medium text-sm transition-all hover:scale-105 bg-white"
-              style={{ borderColor: 'rgba(212,175,55,0.35)', color: '#D4AF37' }}
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full border font-bold text-sm transition-all hover:scale-[1.04] active:scale-95"
+              style={{ 
+                borderColor: 'rgba(255, 214, 39, 0.4)', 
+                color: '#ffd627',
+                background: 'rgba(255, 255, 255, 0.06)',
+                backdropFilter: 'blur(12px)',
+              }}
             >
               All Services <ArrowUpRight size={16} />
             </Link>
@@ -125,7 +130,7 @@ export default function ServiceBlueprint() {
                   } ${
                     isDark 
                       ? 'bg-white text-neutral-900' 
-                      : 'bg-neutral-900 text-[#D4AF37]'
+                      : 'bg-neutral-900 text-[#ffd627]'
                   }`}
                 >
                   {i + 1}
@@ -135,7 +140,7 @@ export default function ServiceBlueprint() {
                 <div className={`flex flex-col md:flex-row items-start md:items-center gap-6 md:gap-8 ${isRight ? 'md:flex-row-reverse text-left md:text-right' : 'text-left'}`}>
                   {/* Icon */}
                   <div className={`shrink-0 w-16 h-16 rounded-2xl flex items-center justify-center ${isDark ? 'bg-white/10' : 'bg-black/5'}`}>
-                    <service.icon className={`w-8 h-8 ${isDark ? 'text-[#D4AF37]' : 'text-neutral-900'}`} />
+                    <service.icon className={`w-8 h-8 ${isDark ? 'text-[#ffd627]' : 'text-neutral-900'}`} />
                   </div>
                   
                   <div className="flex-1">

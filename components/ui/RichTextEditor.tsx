@@ -27,7 +27,7 @@ function ToolbarButton({
       type="button"
       title={title}
       onClick={onClick}
-      className={`p-2 rounded-lg text-sm transition-colors ${active ? 'bg-[#D4AF37] text-black' : 'text-neutral-400 hover:bg-white/10 hover:text-white'}`}
+      className={`p-2 rounded-lg text-sm transition-colors ${active ? 'bg-[#ffd627] text-black' : 'text-neutral-400 hover:bg-white/10 hover:text-white'}`}
     >
       {children}
     </button>
@@ -84,7 +84,7 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
   };
 
   return (
-    <div className="rounded-2xl border border-neutral-700 bg-white/5 overflow-hidden focus-within:border-[#D4AF37] transition-colors">
+    <div className="rounded-2xl border border-neutral-700 bg-white/5 overflow-hidden focus-within:border-[#ffd627] transition-colors">
       {/* Toolbar */}
       <div className="flex flex-wrap gap-0.5 p-2 border-b border-neutral-700 bg-white/5">
         <ToolbarButton title="Bold" onClick={() => editor.chain().focus().toggleBold().run()} active={editor.isActive('bold')}><Bold size={15} /></ToolbarButton>
@@ -119,7 +119,7 @@ export default function RichTextEditor({ value, onChange, placeholder }: RichTex
             ref={textareaRef}
             defaultValue={value}
             onChange={(e) => onChange(e.target.value)}
-            className="w-full min-h-[300px] bg-neutral-900 border border-neutral-700 rounded-xl p-4 font-mono text-sm text-neutral-300 outline-none focus:border-[#D4AF37] transition-all resize-y"
+            className="w-full min-h-[300px] bg-neutral-900 border border-neutral-700 rounded-xl p-4 font-mono text-sm text-neutral-300 outline-none focus:border-[#ffd627] transition-all resize-y"
             placeholder="<p>Write your raw HTML here...</p>"
           />
         ) : (

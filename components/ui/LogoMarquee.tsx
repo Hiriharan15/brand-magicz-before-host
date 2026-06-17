@@ -111,9 +111,9 @@ export default function LogoMarquee() {
                   opacity: anyHovered ? (isHovered ? 1 : 0.25) : 0.55,
                   transform: isHovered ? 'scale(1.15)' : 'scale(1)',
                   boxShadow: isHovered
-                    ? '0 0 0 1.5px rgba(212,175,55,0.6), 0 4px 24px rgba(212,175,55,0.25)'
+                    ? '0 0 0 1.5px rgba(255, 214, 39,0.6), 0 4px 24px rgba(255, 214, 39,0.25)'
                     : 'none',
-                  background: isHovered ? 'rgba(212,175,55,0.06)' : 'transparent',
+                  background: isHovered ? 'rgba(255, 214, 39,0.06)' : 'transparent',
                   transition: 'opacity 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease',
                 }}
                 onMouseEnter={() => setHoveredIdx(i)}
@@ -132,8 +132,8 @@ export default function LogoMarquee() {
         </motion.div>
 
         {/* Gradient fade edges */}
-        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0a0806] to-transparent pointer-events-none z-10" />
-        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#0a0806] to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-[#0f0f0f] to-transparent pointer-events-none z-10" />
+        <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-[#0f0f0f] to-transparent pointer-events-none z-10" />
       </div>
     </section>
   );

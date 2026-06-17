@@ -68,8 +68,8 @@ export default function CookieConsent() {
           >
             <div className="p-8 md:p-10">
               <div className="flex items-start justify-between mb-6">
-                <div className="w-12 h-12 rounded-2xl bg-[#D4AF37]/10 flex items-center justify-center border border-[#D4AF37]/20">
-                  <Shield className="text-[#D4AF37]" size={24} />
+                <div className="w-12 h-12 rounded-2xl bg-[#ffd627]/10 flex items-center justify-center border border-[#ffd627]/20">
+                  <Shield className="text-[#ffd627]" size={24} />
                 </div>
                 <button 
                   onClick={() => setShow(false)}
@@ -99,7 +99,7 @@ export default function CookieConsent() {
                           <p className="text-sm font-bold text-white">Necessary</p>
                           <p className="text-[10px] text-white/30">Always Active</p>
                         </div>
-                        <div className="w-10 h-5 rounded-full bg-[#D4AF37] relative">
+                        <div className="w-10 h-5 rounded-full bg-[#ffd627] relative">
                           <div className="absolute right-1 top-1 w-3 h-3 rounded-full bg-white" />
                         </div>
                       </div>
@@ -112,7 +112,7 @@ export default function CookieConsent() {
                         </div>
                         <button 
                           onClick={() => setPreferences({...preferences, functional: !preferences.functional})}
-                          className={`w-10 h-5 rounded-full relative transition-colors ${preferences.functional ? 'bg-[#D4AF37]' : 'bg-white/10'}`}
+                          className={`w-10 h-5 rounded-full relative transition-colors ${preferences.functional ? 'bg-[#ffd627]' : 'bg-white/10'}`}
                         >
                           <motion.div 
                             animate={{ x: preferences.functional ? 22 : 4 }}
@@ -129,7 +129,7 @@ export default function CookieConsent() {
                         </div>
                         <button 
                           onClick={() => setPreferences({...preferences, marketing: !preferences.marketing})}
-                          className={`w-10 h-5 rounded-full relative transition-colors ${preferences.marketing ? 'bg-[#D4AF37]' : 'bg-white/10'}`}
+                          className={`w-10 h-5 rounded-full relative transition-colors ${preferences.marketing ? 'bg-[#ffd627]' : 'bg-white/10'}`}
                         >
                           <motion.div 
                             animate={{ x: preferences.marketing ? 22 : 4 }}
@@ -143,7 +143,7 @@ export default function CookieConsent() {
 
                 <button 
                   onClick={() => setShowDetails(!showDetails)}
-                  className="w-full py-3 rounded-2xl border border-white/10 text-white/40 text-[11px] font-bold uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-white/5 transition-all"
+                  className="w-full py-3 rounded-full border border-white/10 text-white/40 text-[11px] font-bold uppercase tracking-widest flex items-center justify-center gap-2 hover:bg-white/5 transition-all"
                 >
                   <Settings2 size={14} />
                   {showDetails ? 'Hide Preferences' : 'Customize Preferences'}
@@ -153,13 +153,17 @@ export default function CookieConsent() {
               <div className="grid grid-cols-2 gap-4">
                 <button 
                   onClick={handleRejectAll}
-                  className="py-4 rounded-2xl border border-white/10 text-white/60 font-bold text-xs hover:bg-white/5 transition-all"
+                  className="py-4 rounded-full border border-white/10 text-white/60 font-bold text-xs hover:bg-white/5 transition-all"
                 >
                   Reject All
                 </button>
                 <button 
                   onClick={showDetails ? handleSavePreferences : handleAcceptAll}
-                  className="py-4 rounded-2xl bg-[#D4AF37] text-black font-black text-xs uppercase tracking-wider hover:scale-[1.02] active:scale-[0.98] transition-all"
+                  className="py-4 rounded-full text-black font-black text-xs uppercase tracking-wider hover:scale-[1.04] active:scale-95 transition-all"
+                  style={{
+                    background: `linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)`,
+                    boxShadow: `0 4px 14px rgba(255, 214, 39, 0.25)`,
+                  }}
                 >
                   {showDetails ? 'Save Choices' : 'Accept All'}
                 </button>

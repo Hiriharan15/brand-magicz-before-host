@@ -50,7 +50,7 @@ export default function ProblemSolution() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.2 }}
-            className="p-8 md:p-12 rounded-3xl border border-yellow-500/30 bg-[#0a0806] relative overflow-hidden shadow-2xl"
+            className="p-8 md:p-12 rounded-3xl border border-yellow-500/30 bg-[#0f0f0f] relative overflow-hidden shadow-2xl"
           >
             {/* Ambient Glow */}
             <div className="absolute top-0 right-0 w-64 h-64 bg-yellow-500/10 rounded-full blur-[80px]" />

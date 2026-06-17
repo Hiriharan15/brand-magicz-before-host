@@ -18,7 +18,7 @@ export default async function PackageDetailPage({ params }: { params: Promise<{ 
       <div className="min-h-screen bg-[#fafafa] flex items-center justify-center">
         <div className="text-center">
           <h1 className="text-4xl font-black mb-4 text-[#050505]">Package Not Found</h1>
-          <Link href="/packages" className="text-[#D4AF37] font-black uppercase tracking-widest text-xs hover:underline">Back to Packages</Link>
+          <Link href="/packages" className="text-[#ffd627] font-black uppercase tracking-widest text-xs hover:underline">Back to Packages</Link>
         </div>
       </div>
     );

@@ -1,6 +1,7 @@
 'use client';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import Link from 'next/link';
+import Image from 'next/image';
 import HeroCollage from '@/components/ui/HeroCollage';
 import ValueProposition from '@/components/ui/ValueProposition';
 import AuthorityMarquee from '@/components/ui/AuthorityMarquee';
@@ -11,10 +12,11 @@ import BrandMasterSection from '@/components/ui/BrandMasterSection';
 import Testimonials from '@/components/ui/Testimonials';
 import FaqSection from '@/components/ui/FaqSection';
 import StrategicPartnerships from '@/components/ui/StrategicPartnerships';
+import PortfolioSection from '@/components/ui/PortfolioSection';
 import { useRef } from 'react';
 
-const GOLD = '#D4AF37';
-const GOLD_DARK = '#9A7D1C';
+const GOLD = '#ffd627';
+const GOLD_DARK = '#ccab1f';
 
 /* ── Shared section entrance variants ── */
 export const sectionVariants = {
@@ -41,7 +43,7 @@ export default function Home() {
 
   return (
     <main className="min-h-screen text-neutral-900 overflow-x-hidden"
-      style={{ background: 'linear-gradient(180deg,#0a0806 0%,#0f0d0a 18%,#ffffff 44%)' }}>
+      style={{ background: 'linear-gradient(180deg,#0f0f0f 0%,#0f0d0a 18%,#ffffff 44%)' }}>
 
       {/* ══════════════════════════════════════════
           1. LUXURY HERO — deep dark → white gradient
@@ -55,8 +57,8 @@ export default function Home() {
           className="absolute inset-0 pointer-events-none"
           style={{
             background: `
-              radial-gradient(ellipse 55% 50% at 78% 40%, rgba(212,175,55,0.13) 0%, transparent 70%),
-              radial-gradient(ellipse 40% 35% at 15% 75%, rgba(212,175,55,0.07) 0%, transparent 65%)
+              radial-gradient(ellipse 55% 50% at 78% 40%, rgba(255, 214, 39,0.13) 0%, transparent 70%),
+              radial-gradient(ellipse 40% 35% at 15% 75%, rgba(255, 214, 39,0.07) 0%, transparent 65%)
             `,
           }}
         />
@@ -71,11 +73,11 @@ export default function Home() {
             {/* Badge */}
             <motion.div {...stagger(0)} className="mb-7">
               <span
-                className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.18em]"
+                className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[11px] font-montserrat font-semibold uppercase tracking-[0.2em]"
                 style={{
-                  background: 'linear-gradient(135deg,#D4AF37,#9A7D1C)',
+                  background: 'linear-gradient(135deg,#ffd627,#ccab1f)',
                   color: '#fff',
-                  boxShadow: '0 0 30px rgba(212,175,55,0.35)',
+                  boxShadow: '0 0 30px rgba(255, 214, 39,0.35)',
                 }}
               >
                 ✦ LOGIC MAKES MAGICZ.
@@ -85,7 +87,7 @@ export default function Home() {
             {/* Headline */}
             <motion.h1
               {...stagger(0.09)}
-              className="text-[clamp(2.2rem,5vw,4.2rem)] font-extrabold tracking-tight leading-[1.04] mb-6"
+              className="text-[clamp(2.2rem,5vw,5rem)] font-bebas font-bold tracking-[0.02em] leading-[0.9] mb-6"
               style={{ color: '#fff' }}
             >
               Branding is <br />
@@ -110,8 +112,8 @@ export default function Home() {
                 id="hero-cta-primary"
                 className="btn-gold-glow inline-flex items-center justify-center px-8 py-3.5 rounded-full font-bold text-sm text-black transition-all hover:scale-[1.04] active:scale-95"
                 style={{
-                  background: `linear-gradient(135deg,${GOLD} 0%,#F0D060 50%,${GOLD_DARK} 100%)`,
-                  boxShadow: `0 4px 14px rgba(212,175,55,0.25)`,
+                  background: `linear-gradient(135deg,${GOLD} 0%,#ffe57a 50%,${GOLD_DARK} 100%)`,
+                  boxShadow: `0 4px 14px rgba(255, 214, 39,0.25)`,
                 }}
               >
                 Free Consultation Call
@@ -121,7 +123,7 @@ export default function Home() {
                 id="hero-cta-secondary"
                 className="inline-flex items-center justify-center px-8 py-3.5 rounded-full font-semibold text-sm transition-all hover:scale-[1.04] active:scale-95"
                 style={{
-                  border: `1.5px solid rgba(212,175,55,0.4)`,
+                  border: `1.5px solid rgba(255, 214, 39,0.4)`,
                   color: 'rgba(255,255,255,0.85)',
                   background: 'rgba(255,255,255,0.06)',
                   backdropFilter: 'blur(12px)',
@@ -142,7 +144,7 @@ export default function Home() {
                 { value: '3', label: 'Ecosystems' },
               ].map((stat, i) => (
                 <div key={i} className="flex items-center gap-5 sm:gap-8">
-                  {i > 0 && <div className="h-8 w-px" style={{ background: 'rgba(212,175,55,0.25)' }} />}
+                  {i > 0 && <div className="h-8 w-px" style={{ background: 'rgba(255, 214, 39,0.25)' }} />}
                   <div>
                     <p
                       className="text-2xl sm:text-3xl font-extrabold leading-none"
@@ -177,14 +179,14 @@ export default function Home() {
           transition={{ delay: 1.4 }}
           className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
         >
-          <span className="text-[10px] uppercase tracking-[0.2em]" style={{ color: 'rgba(212,175,55,0.5)' }}>
+          <span className="text-[10px] uppercase tracking-[0.2em]" style={{ color: 'rgba(255, 214, 39,0.5)' }}>
             scroll
           </span>
           <motion.div
             animate={{ y: [0, 8, 0] }}
             transition={{ duration: 1.4, repeat: Infinity }}
             className="w-px h-8"
-            style={{ background: 'linear-gradient(to bottom, rgba(212,175,55,0.5), transparent)' }}
+            style={{ background: 'linear-gradient(to bottom, rgba(255, 214, 39,0.5), transparent)' }}
           />
         </motion.div>
       </section>
@@ -195,8 +197,25 @@ export default function Home() {
       {/* ══ 3. Value Proposition ══ */}
       <ValueProposition />
 
+      {/* ══════════════════════════════════════════
+          SHOWCASE IMAGE
+      ══════════════════════════════════════════ */}
+      <section className="w-full bg-[#0f0f0f]">
+        <Image 
+          src="/services/fillup showcare.webp" 
+          alt="Brand Magicz Services Showcase" 
+          width={1920} 
+          height={1080} 
+          quality={100}
+          className="w-full h-auto object-cover"
+        />
+      </section>
+
       {/* ══ 4. Work Showcase ══ */}
       <WorkShowcase />
+
+      {/* ══ 4.5. Portfolio Section ══ */}
+      <PortfolioSection />
 
       {/* ══ 5. Service Blueprint ══ */}
       <ServiceBlueprint />

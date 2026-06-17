@@ -26,19 +26,25 @@ export default function CareersPage() {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0806] text-white selection:bg-[#D4AF37]/30">
+    <main className="min-h-screen bg-[#0f0f0f] text-white selection:bg-[#ffd627]/30">
       {/* HERO SECTION */}
       <section className="relative pt-32 pb-20 px-6 overflow-hidden">
         <div className="absolute inset-0 pointer-events-none" style={{
-          background: `radial-gradient(circle at 50% 0%, rgba(212,175,55,0.08) 0%, transparent 70%)`
+          background: `radial-gradient(circle at 50% 0%, rgba(255, 214, 39,0.08) 0%, transparent 70%)`
         }} />
         <div className="max-w-5xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <span className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[11px] font-bold uppercase tracking-[0.2em] mb-8 border border-[#D4AF37]/20 bg-[#D4AF37]/5 backdrop-blur-md text-[#D4AF37]">
-              Join the Magic
+            <span 
+              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] mb-8 text-white"
+              style={{
+                background: 'linear-gradient(135deg,#ffd627,#ccab1f)',
+                boxShadow: '0 0 30px rgba(255, 214, 39,0.35)',
+              }}
+            >
+              ✦ Join the Magic
             </span>
           </motion.div>
           <motion.h1
@@ -47,7 +53,7 @@ export default function CareersPage() {
             transition={{ delay: 0.1 }}
             className="text-5xl md:text-7xl font-extrabold tracking-tight mb-8"
           >
-            Build the future of <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] to-[#F5E17A]">luxury brands.</span>
+            Build the future of <span className="shimmer-gold">luxury brands.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -74,7 +80,7 @@ export default function CareersPage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.1 }}
-                className={`group relative bg-white/5 border rounded-[2rem] overflow-hidden transition-all duration-500 ${isExpanded ? 'border-[#D4AF37]/50 bg-white/[0.08] ring-1 ring-[#D4AF37]/20' : 'border-white/10 hover:border-[#D4AF37]/30'}`}
+                className={`group relative bg-white/5 border rounded-[2rem] overflow-hidden transition-all duration-500 ${isExpanded ? 'border-[#ffd627]/50 bg-white/[0.08] ring-1 ring-[#ffd627]/20' : 'border-white/10 hover:border-[#ffd627]/30'}`}
               >
                 <div 
                   className="p-8 md:p-10 cursor-pointer"
@@ -83,7 +89,7 @@ export default function CareersPage() {
                   <div className="flex flex-col md:flex-row md:items-center justify-between gap-8">
                     <div className="flex-grow">
                       <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="px-3 py-1 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider border border-[#D4AF37]/20">
+                        <span className="px-3 py-1 rounded-full bg-[#ffd627]/10 text-[#ffd627] text-[10px] font-bold uppercase tracking-wider border border-[#ffd627]/20">
                           {job.type}
                         </span>
                         <div className="flex items-center gap-1.5 text-white/40 text-[11px] font-medium">
@@ -95,7 +101,7 @@ export default function CareersPage() {
                           {job.workTiming}
                         </div>
                       </div>
-                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-[#D4AF37] transition-colors flex items-center gap-4">
+                      <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:text-[#ffd627] transition-colors flex items-center gap-4">
                         {job.title}
                         <ArrowRight size={20} className={`text-white/20 transition-transform duration-300 ${isExpanded ? 'rotate-90' : ''}`} />
                       </h3>
@@ -113,7 +119,11 @@ export default function CareersPage() {
                         }}
                         aria-disabled={hasApplied}
                         tabIndex={hasApplied ? -1 : undefined}
-                        className={`flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm transition-all duration-300 ${hasApplied ? 'bg-green-500/10 text-green-500 border border-green-500/20 cursor-not-allowed' : 'bg-white text-black hover:bg-[#D4AF37] hover:text-black group/btn'}`}
+                        className={`flex items-center gap-3 px-8 py-4 rounded-full font-bold text-sm transition-all duration-300 ${hasApplied ? 'bg-green-500/10 text-green-500 border border-green-500/20 cursor-not-allowed' : 'text-black hover:scale-[1.04] active:scale-95 group/btn'}`}
+                        style={hasApplied ? undefined : {
+                          background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+                          boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+                        }}
                       >
                         {hasApplied ? (
                            <>Applied <CheckCircle2 size={18} /></>
@@ -138,14 +148,14 @@ export default function CareersPage() {
                       >
                         <div className="pt-12 mt-10 border-t border-white/10 grid md:grid-cols-2 gap-12">
                           <div>
-                            <h4 className="text-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
+                            <h4 className="text-[#ffd627] text-[11px] font-bold uppercase tracking-[0.2em] mb-6 flex items-center gap-2">
                               <CheckCircle2 size={14} />
                               Roles & Responsibilities
                             </h4>
                             <ul className="space-y-4">
                               {job.responsibilities.map((item, i) => (
                                 <li key={i} className="flex items-start gap-3 text-sm text-white/60 leading-relaxed">
-                                  <div className="w-1 h-1 rounded-full bg-[#D4AF37]/40 mt-2 shrink-0" />
+                                  <div className="w-1 h-1 rounded-full bg-[#ffd627]/40 mt-2 shrink-0" />
                                   {item}
                                 </li>
                               ))}
@@ -153,7 +163,7 @@ export default function CareersPage() {
                           </div>
                           <div className="space-y-10">
                             <div>
-                              <h4 className="text-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.2em] mb-6">Requirements</h4>
+                              <h4 className="text-[#ffd627] text-[11px] font-bold uppercase tracking-[0.2em] mb-6">Requirements</h4>
                               <div className="flex flex-wrap gap-2">
                                 {job.requirements.map((req, i) => (
                                   <span key={i} className="text-[11px] text-white/50 bg-white/5 px-3 py-1.5 rounded-lg border border-white/10">
@@ -163,11 +173,11 @@ export default function CareersPage() {
                               </div>
                             </div>
                             <div>
-                              <h4 className="text-[#D4AF37] text-[11px] font-bold uppercase tracking-[0.2em] mb-6">Essential Details</h4>
+                              <h4 className="text-[#ffd627] text-[11px] font-bold uppercase tracking-[0.2em] mb-6">Essential Details</h4>
                               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 {job.essentialData.map((data, i) => (
                                   <div key={i} className="flex items-center gap-3 text-xs text-white/40 bg-white/5 p-3 rounded-xl border border-white/5">
-                                    <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37]" />
+                                    <div className="w-1.5 h-1.5 rounded-full bg-[#ffd627]" />
                                     {data}
                                   </div>
                                 ))}
@@ -196,20 +206,20 @@ export default function CareersPage() {
             {
               title: "Creative Freedom",
               desc: "Work on premium high-end brands and express your creative vision without boundaries.",
-              icon: <Sparkles className="text-[#D4AF37]" size={24} />
+              icon: <Sparkles className="text-[#ffd627]" size={24} />
             },
             {
               title: "Mentorship",
               desc: "Learn from industry experts who have built successful brands from the ground up.",
-              icon: <Briefcase className="text-[#D4AF37]" size={24} />
+              icon: <Briefcase className="text-[#ffd627]" size={24} />
             },
             {
               title: "Modern Workflow",
               desc: "Access to the latest tech stack and creative tools to optimize your performance.",
-              icon: <Clock className="text-[#D4AF37]" size={24} />
+              icon: <Clock className="text-[#ffd627]" size={24} />
             }
           ].map((item, i) => (
-            <div key={i} className="p-10 rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-[#D4AF37]/20 transition-all">
+            <div key={i} className="p-10 rounded-[2.5rem] bg-white/5 border border-white/10 hover:border-[#ffd627]/20 transition-all">
               <div className="w-12 h-12 rounded-2xl bg-white/5 flex items-center justify-center mb-8 border border-white/10">
                 {item.icon}
               </div>
@@ -225,7 +235,7 @@ export default function CareersPage() {
         <div className="max-w-3xl mx-auto p-16 rounded-[3rem] bg-gradient-to-b from-white/5 to-transparent border border-white/10">
           <h2 className="text-3xl font-bold mb-6">Don't see a role that fits?</h2>
           <p className="text-white/50 mb-10">We're always looking for exceptional talent. Send us your portfolio and we'll keep you in mind.</p>
-          <a href="mailto:career@brandmagicz.com" className="text-[#D4AF37] font-bold hover:underline decoration-2 underline-offset-8">
+          <a href="mailto:career@brandmagicz.com" className="text-[#ffd627] font-bold hover:underline decoration-2 underline-offset-8">
             career@brandmagicz.com
           </a>
         </div>

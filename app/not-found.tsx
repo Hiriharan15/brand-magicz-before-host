@@ -58,7 +58,11 @@ export default function NotFound() {
         <div className="pt-12">
           <Link 
             href="/" 
-            className="group relative inline-flex items-center gap-4 px-12 py-5 bg-[#FFD500] text-black font-black text-sm uppercase tracking-[0.2em] rounded-2xl overflow-hidden transition-all hover:scale-105 active:scale-95 shadow-[0_0_50px_rgba(255,213,0,0.2)]"
+            className="group relative inline-flex items-center gap-4 px-12 py-5 text-black font-black text-sm uppercase tracking-[0.2em] rounded-full overflow-hidden transition-all hover:scale-[1.04] active:scale-95"
+            style={{
+              background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+              boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+            }}
           >
             <span className="relative z-10">click here for home</span>
             <div className="absolute inset-0 bg-gradient-to-r from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />

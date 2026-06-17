@@ -83,13 +83,13 @@ export default function AuthorityMarquee() {
   };
 
   return (
-    <section className="relative py-8 overflow-hidden" style={{ background: '#0a0806' }}>
+    <section className="relative py-8 overflow-hidden" style={{ background: '#0f0f0f' }}>
       {/* Top gold rule */}
       <div className="absolute top-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(90deg,transparent,rgba(212,175,55,0.4),transparent)' }} />
+        style={{ background: 'linear-gradient(90deg,transparent,rgba(255, 214, 39,0.4),transparent)' }} />
       {/* Bottom gold rule */}
       <div className="absolute bottom-0 left-0 right-0 h-px"
-        style={{ background: 'linear-gradient(90deg,transparent,rgba(212,175,55,0.4),transparent)' }} />
+        style={{ background: 'linear-gradient(90deg,transparent,rgba(255, 214, 39,0.4),transparent)' }} />
 
       {/* Label */}
       <motion.div
@@ -100,7 +100,7 @@ export default function AuthorityMarquee() {
         className="text-center mb-6"
       >
         <p className="text-[10px] font-bold uppercase tracking-[0.28em]"
-          style={{ color: 'rgba(212,175,55,0.55)' }}>
+          style={{ color: 'rgba(255, 214, 39,0.55)' }}>
           Trusted by 30+ Visionary Startups &amp; Enterprises across India
         </p>
       </motion.div>
@@ -113,9 +113,9 @@ export default function AuthorityMarquee() {
       >
         {/* Fade edges */}
         <div className="absolute left-0 top-0 bottom-0 w-32 z-10 pointer-events-none"
-          style={{ background: 'linear-gradient(to right,#0a0806,transparent)' }} />
+          style={{ background: 'linear-gradient(to right,#0f0f0f,transparent)' }} />
         <div className="absolute right-0 top-0 bottom-0 w-32 z-10 pointer-events-none"
-          style={{ background: 'linear-gradient(to left,#0a0806,transparent)' }} />
+          style={{ background: 'linear-gradient(to left,#0f0f0f,transparent)' }} />
 
         {/* The scrolling strip — NO animate-marquee CSS class here */}
         <motion.div
@@ -132,9 +132,9 @@ export default function AuthorityMarquee() {
                 key={i}
                 className="relative shrink-0 h-16 w-32 md:h-20 md:w-40 px-4 py-2 rounded-3xl overflow-hidden flex items-center justify-center cursor-pointer"
                 style={{
-                  background: isHovered ? 'rgba(212,175,55,0.08)' : 'rgba(255,255,255,0.02)',
-                  border: isHovered ? '1px solid rgba(212,175,55,0.5)' : '1px solid rgba(255,255,255,0.04)',
-                  boxShadow: isHovered ? '0 0 20px rgba(212,175,55,0.2)' : 'none',
+                  background: isHovered ? 'rgba(255, 214, 39,0.08)' : 'rgba(255,255,255,0.02)',
+                  border: isHovered ? '1px solid rgba(255, 214, 39,0.5)' : '1px solid rgba(255,255,255,0.04)',
+                  boxShadow: isHovered ? '0 0 20px rgba(255, 214, 39,0.2)' : 'none',
                   transform: isHovered ? 'scale(1.12)' : 'scale(1)',
                   transition: 'all 0.25s ease',
                 }}

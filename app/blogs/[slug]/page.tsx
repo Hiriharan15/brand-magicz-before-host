@@ -29,13 +29,13 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
   if (!blog) notFound();
 
   return (
-    <main className="min-h-screen bg-[#050505] text-white pt-24 pb-32 selection:bg-[#D4AF37]/30">
+    <main className="min-h-screen bg-[#050505] text-white pt-24 pb-32 selection:bg-[#ffd627]/30">
       
       {/* Hero Section */}
       <div className="max-w-4xl mx-auto px-6 pt-10 pb-8 text-center">
         <Link
           href="/blogs"
-          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-neutral-500 hover:text-[#D4AF37] transition-colors mb-8"
+          className="inline-flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.3em] text-neutral-500 hover:text-[#ffd627] transition-colors mb-8"
         >
           <ArrowLeft size={14} /> Back to Journal
         </Link>
@@ -46,17 +46,17 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
 
         <div className="flex flex-wrap justify-center items-center gap-4 text-xs font-medium text-neutral-400">
           {blog.category && (
-            <span className="text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] border border-[#D4AF37]/20">
+            <span className="text-[10px] font-black uppercase tracking-widest px-4 py-1.5 rounded-full bg-[#ffd627]/10 text-[#ffd627] border border-[#ffd627]/20">
               {blog.category}
             </span>
           )}
           <span className="w-1 h-1 rounded-full bg-neutral-700" />
           <span className="flex items-center gap-1.5">
-            <Clock size={14} className="text-[#D4AF37]" /> {blog.read_time ?? 5} min read
+            <Clock size={14} className="text-[#ffd627]" /> {blog.read_time ?? 5} min read
           </span>
           <span className="w-1 h-1 rounded-full bg-neutral-700" />
           <span className="flex items-center gap-1.5">
-            <Calendar size={14} className="text-[#D4AF37]" />
+            <Calendar size={14} className="text-[#ffd627]" />
             {new Date(blog.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
           </span>
         </div>
@@ -81,7 +81,7 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
         {/* Main Content */}
         <article>
           {blog.excerpt && (
-            <p className="text-xl md:text-2xl text-neutral-300 font-medium leading-relaxed mb-12 border-l-4 border-[#D4AF37] pl-6 py-2">
+            <p className="text-xl md:text-2xl text-neutral-300 font-medium leading-relaxed mb-12 border-l-4 border-[#ffd627] pl-6 py-2">
               {blog.excerpt}
             </p>
           )}
@@ -93,11 +93,11 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
 
           {/* Article Footer */}
           <div className="mt-20 pt-10 border-t border-neutral-800 flex flex-col md:flex-row items-center justify-between gap-6">
-            <Link href="/blogs" className="inline-flex items-center gap-2 text-sm font-bold text-[#D4AF37] hover:text-[#C09A28] transition-colors">
+            <Link href="/blogs" className="inline-flex items-center gap-2 text-sm font-bold text-[#ffd627] hover:text-[#C09A28] transition-colors">
               <ArrowLeft size={16} /> All Articles
             </Link>
             <div className="flex gap-4">
-              <button className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-800 hover:border-[#D4AF37]/50 text-xs font-bold uppercase tracking-widest transition-colors text-neutral-300 hover:text-white">
+              <button className="flex items-center gap-2 px-5 py-2.5 rounded-full border border-neutral-800 hover:border-[#ffd627]/50 text-xs font-bold uppercase tracking-widest transition-colors text-neutral-300 hover:text-white">
                 <Share2 size={14} /> Share
               </button>
             </div>
@@ -106,8 +106,8 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
 
         {/* Sticky Sidebar */}
         <aside className="hidden md:block sticky top-32 space-y-8">
-          <div className="p-6 rounded-3xl bg-[#0a0806] border border-neutral-800">
-            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#D4AF37] to-[#9A7D1C] mb-4 flex items-center justify-center">
+          <div className="p-6 rounded-3xl bg-[#0f0f0f] border border-neutral-800">
+            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-[#ffd627] to-[#ccab1f] mb-4 flex items-center justify-center">
               <User size={20} className="text-black" />
             </div>
             <h3 className="text-xs font-black uppercase tracking-widest text-neutral-500 mb-1">Author</h3>
@@ -117,10 +117,17 @@ export default async function BlogDetailPage(props: { params: Promise<{ slug: st
             </p>
           </div>
 
-          <div className="p-6 rounded-3xl bg-gradient-to-b from-[#0a0806] to-[#050505] border border-neutral-800">
+          <div className="p-6 rounded-3xl bg-gradient-to-b from-[#0f0f0f] to-[#050505] border border-neutral-800">
             <h3 className="font-bold text-white mb-4">Build Your Legacy</h3>
             <p className="text-sm text-neutral-400 mb-6 leading-relaxed">Ready to engineer brilliant logic and breathtaking design for your brand?</p>
-            <Link href="/contact" className="block w-full text-center px-5 py-3 rounded-xl bg-white text-black text-xs font-black uppercase tracking-widest hover:bg-[#D4AF37] transition-colors">
+            <Link 
+              href="/contact" 
+              className="block w-full text-center px-5 py-3 rounded-full text-black text-xs font-black uppercase tracking-widest hover:scale-[1.04] active:scale-95 transition-all"
+              style={{
+                background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+                boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+              }}
+            >
               Work With Us
             </Link>
           </div>

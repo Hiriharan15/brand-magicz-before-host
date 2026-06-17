@@ -60,12 +60,12 @@ export default function JobDetailClient({ job }: { job: any }) {
   };
 
   return (
-    <main className="min-h-screen bg-[#0a0806] text-white pt-32 pb-20 px-6">
+    <main className="min-h-screen bg-[#0f0f0f] text-white pt-32 pb-20 px-6">
       <div className="max-w-6xl mx-auto">
         {/* Back Button */}
         <button 
           onClick={() => router.push('/careers')}
-          className="flex items-center gap-2 text-white/40 hover:text-[#D4AF37] transition-colors mb-12 group"
+          className="flex items-center gap-2 text-white/40 hover:text-[#ffd627] transition-colors mb-12 group"
         >
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" />
           Back to all openings
@@ -75,7 +75,7 @@ export default function JobDetailClient({ job }: { job: any }) {
           {/* LEFT: JOB DETAILS */}
           <div className="space-y-12">
             <div>
-              <span className="px-3 py-1 rounded-full bg-[#D4AF37]/10 text-[#D4AF37] text-[10px] font-bold uppercase tracking-wider border border-[#D4AF37]/20 mb-6 inline-block">
+              <span className="px-3 py-1 rounded-full bg-[#ffd627]/10 text-[#ffd627] text-[10px] font-bold uppercase tracking-wider border border-[#ffd627]/20 mb-6 inline-block">
                 {job.type}
               </span>
               <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-6">{job.title}</h1>
@@ -91,11 +91,11 @@ export default function JobDetailClient({ job }: { job: any }) {
 
             <div className="space-y-10">
               <div>
-                <h3 className="text-[#D4AF37] text-xs font-black uppercase tracking-[0.2em] mb-6">Key Responsibilities</h3>
+                <h3 className="text-[#ffd627] text-xs font-black uppercase tracking-[0.2em] mb-6">Key Responsibilities</h3>
                 <ul className="space-y-4">
                   {job.responsibilities.map((item: string, i: number) => (
                     <li key={i} className="flex items-start gap-4 text-white/60">
-                      <div className="w-1.5 h-1.5 rounded-full bg-[#D4AF37] mt-2 shrink-0" />
+                      <div className="w-1.5 h-1.5 rounded-full bg-[#ffd627] mt-2 shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -103,7 +103,7 @@ export default function JobDetailClient({ job }: { job: any }) {
               </div>
 
               <div>
-                <h3 className="text-[#D4AF37] text-xs font-black uppercase tracking-[0.2em] mb-6">Requirements</h3>
+                <h3 className="text-[#ffd627] text-xs font-black uppercase tracking-[0.2em] mb-6">Requirements</h3>
                 <div className="flex flex-wrap gap-2">
                   {job.requirements.map((req: string, i: number) => (
                     <span key={i} className="px-4 py-2 rounded-xl bg-white/5 border border-white/10 text-sm text-white/50">
@@ -114,11 +114,11 @@ export default function JobDetailClient({ job }: { job: any }) {
               </div>
 
               <div>
-                <h3 className="text-[#D4AF37] text-xs font-black uppercase tracking-[0.2em] mb-6">Essential Details</h3>
+                <h3 className="text-[#ffd627] text-xs font-black uppercase tracking-[0.2em] mb-6">Essential Details</h3>
                 <div className="grid sm:grid-cols-2 gap-4">
                   {job.essentialData.map((data: string, i: number) => (
                     <div key={i} className="flex items-center gap-3 p-4 rounded-2xl bg-white/5 border border-white/10 text-xs text-white/40">
-                      <CheckCircle2 size={14} className="text-[#D4AF37]" />
+                      <CheckCircle2 size={14} className="text-[#ffd627]" />
                       {data}
                     </div>
                   ))}
@@ -139,21 +139,21 @@ export default function JobDetailClient({ job }: { job: any }) {
                 <div className="space-y-6">
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Full Name *</label>
-                    <input type="text" name="name" autoComplete="name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="John Doe" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all" />
+                    <input type="text" name="name" autoComplete="name" required value={formData.name} onChange={(e) => setFormData({ ...formData, name: e.target.value })} placeholder="John Doe" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#ffd627]/50 transition-all" />
                   </div>
                   <div className="grid sm:grid-cols-2 gap-6">
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Email Address *</label>
-                      <input type="email" name="email" autoComplete="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="john@example.com" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all" />
+                      <input type="email" name="email" autoComplete="email" required value={formData.email} onChange={(e) => setFormData({ ...formData, email: e.target.value })} placeholder="john@example.com" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#ffd627]/50 transition-all" />
                     </div>
                     <div className="space-y-2">
                       <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Phone Number *</label>
-                      <input type="tel" name="phone" autoComplete="tel" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 98765 43210" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all" />
+                      <input type="tel" name="phone" autoComplete="tel" required value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+91 98765 43210" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#ffd627]/50 transition-all" />
                     </div>
                   </div>
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Current City *</label>
-                    <input type="text" name="city" autoComplete="address-level2" required value={formData.currentCity} onChange={(e) => setFormData({ ...formData, currentCity: e.target.value })} placeholder="e.g. Bangalore" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-[#D4AF37]/50 transition-all" />
+                    <input type="text" name="city" autoComplete="address-level2" required value={formData.currentCity} onChange={(e) => setFormData({ ...formData, currentCity: e.target.value })} placeholder="e.g. Bangalore" className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white focus:outline-none focus:border-[#ffd627]/50 transition-all" />
                   </div>
                   
                   <div className="space-y-2">
@@ -165,13 +165,13 @@ export default function JobDetailClient({ job }: { job: any }) {
                       value={formData.resumeLink} 
                       onChange={(e) => setFormData({ ...formData, resumeLink: e.target.value })} 
                       placeholder="Link to your Resume / Portfolio (Google Drive, etc.)" 
-                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all" 
+                      className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#ffd627]/50 transition-all" 
                     />
                   </div>
 
                   <div className="space-y-2">
                     <label className="text-[10px] font-bold uppercase tracking-widest text-white/40 ml-4">Why you? *</label>
-                    <textarea rows={4} required value={formData.motivation} onChange={(e) => setFormData({ ...formData, motivation: e.target.value })} placeholder="Tell us what makes you a great fit..." className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#D4AF37]/50 transition-all resize-none" />
+                    <textarea rows={4} required value={formData.motivation} onChange={(e) => setFormData({ ...formData, motivation: e.target.value })} placeholder="Tell us what makes you a great fit..." className="w-full bg-white/5 border border-white/10 rounded-2xl px-6 py-4 text-white placeholder:text-white/20 focus:outline-none focus:border-[#ffd627]/50 transition-all resize-none" />
                   </div>
                 </div>
 
@@ -185,7 +185,11 @@ export default function JobDetailClient({ job }: { job: any }) {
 
                   <button 
                     disabled={isSubmitting || submitStatus.type === 'success'}
-                    className="w-full flex items-center justify-center gap-4 py-5 rounded-2xl bg-gradient-to-r from-[#D4AF37] to-[#9A7D1C] text-black font-black text-sm uppercase tracking-widest hover:scale-[1.02] active:scale-[0.98] transition-all shadow-xl shadow-[#D4AF37]/20 disabled:opacity-50 group"
+                    className="w-full flex items-center justify-center gap-4 py-5 rounded-full text-black font-black text-sm uppercase tracking-widest hover:scale-[1.04] active:scale-95 transition-all disabled:opacity-50 group"
+                    style={{
+                      background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+                      boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+                    }}
                   >
                     {isSubmitting ? <Loader2 size={20} className="animate-spin" /> : <Send size={20} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
                     {isSubmitting ? 'Sending...' : 'Submit Application'}

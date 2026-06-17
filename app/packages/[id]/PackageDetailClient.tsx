@@ -14,7 +14,7 @@ export default function PackageDetailClient({ category }: { category: any }) {
     'paid-marketing': { hex: '#f97316', text: 'text-orange-400', bg: 'bg-orange-500', border: 'border-orange-500', glowBg: 'bg-orange-500/5', bg10: 'bg-orange-500/10', border20: 'border-orange-500/20', hoverText: 'hover:text-orange-400' },
   };
 
-  const theme = themes[category.id] || { hex: '#D4AF37', text: 'text-[#D4AF37]', bg: 'bg-[#D4AF37]', border: 'border-[#D4AF37]', glowBg: 'bg-[#D4AF37]/5', bg10: 'bg-[#D4AF37]/10', border20: 'border-[#D4AF37]/20', hoverText: 'hover:text-[#D4AF37]' };
+  const theme = themes[category.id] || { hex: '#ffd627', text: 'text-[#ffd627]', bg: 'bg-[#ffd627]', border: 'border-[#ffd627]', glowBg: 'bg-[#ffd627]/5', bg10: 'bg-[#ffd627]/10', border20: 'border-[#ffd627]/20', hoverText: 'hover:text-[#ffd627]' };
 
   const tiers = [
     { key: 'essential', data: category.packages.essential, icon: <Zap size={20} /> },
@@ -101,16 +101,16 @@ export default function PackageDetailClient({ category }: { category: any }) {
                     ))}
                   </div>
 
-                 <button 
-                   onClick={() => window.location.href = `/contact?subject=${encodeURIComponent(category.title)}&intent=${tier.key}&source=packages`}
-                   className={`w-full py-5 rounded-xl font-black text-[10px] uppercase tracking-[0.4em] transition-colors ${
-                     tier.data.popular 
-                     ? `${theme.bg} text-black hover:bg-white` 
-                     : 'bg-white/5 text-white border border-white/10 hover:bg-white hover:text-black'
-                   }`}
-                 >
-                   {tier.data.cta}
-                 </button>
+                  <button 
+                    onClick={() => window.location.href = `/contact?subject=${encodeURIComponent(category.title)}&intent=${tier.key}&source=packages`}
+                    className={`w-full py-5 rounded-full font-black text-[10px] uppercase tracking-[0.4em] transition-all hover:scale-[1.04] active:scale-95 ${
+                      tier.data.popular 
+                      ? `${theme.bg} text-black hover:shadow-2xl` 
+                      : 'bg-white/5 text-white border border-white/10 hover:bg-white hover:text-black'
+                    }`}
+                  >
+                    {tier.data.cta}
+                  </button>
                </motion.div>
              ))}
            </div>
@@ -175,7 +175,7 @@ export default function PackageDetailClient({ category }: { category: any }) {
                                 {section.sectionName}
                              </td>
                              <td></td>
-                             <td className="bg-[#D4AF37]/5 border-x border-[#D4AF37]/10"></td>
+                             <td className="bg-[#ffd627]/5 border-x border-[#ffd627]/10"></td>
                              <td></td>
                           </tr>
                           {section.features.map((row: any, ri: number) => (
@@ -211,7 +211,7 @@ export default function PackageDetailClient({ category }: { category: any }) {
             </p>
             <button 
                onClick={() => window.location.href = `/contact?subject=${encodeURIComponent(category.title)}&intent=custom-strategy&source=packages`}
-               className={`px-12 py-5 rounded-xl ${theme.bg} text-black font-black text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-black transition-colors`}
+               className={`px-12 py-5 rounded-full ${theme.bg} text-black font-black text-[10px] uppercase tracking-[0.4em] hover:scale-[1.04] active:scale-95 transition-all`}
             >
                Book Strategy Call
             </button>

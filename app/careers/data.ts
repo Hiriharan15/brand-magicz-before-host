@@ -12,6 +12,30 @@ export interface JobOpening {
 
 export const jobOpenings: JobOpening[] = [
   {
+    id: "rd-intern",
+    title: "Research & Development Intern",
+    type: "Internship",
+    location: "Remote",
+    description: "Work on market and business research and development projects. Analyze data, find insights, and create strategies that drive real business impact.",
+    requirements: [
+      "Basic knowledge of tools",
+      "Basics of content principles",
+      "Skilled in content ideation"
+    ],
+    responsibilities: [
+      "Work on market and business research and development projects",
+      "Analyze data, find insights, and create strategies that drive real business impact",
+      "Innovate today, impact tomorrow - help shape strategic brand decisions"
+    ],
+    workTiming: "Remote Work (Flexible Hours)",
+    essentialData: [
+      "Real-World Experience",
+      "Mentorship Program",
+      "Certificate upon completion",
+      "Stipend: Performance Based"
+    ]
+  },
+  {
     id: "graphic-designer-intern",
     title: "Graphic Designer Intern",
     type: "Internship",

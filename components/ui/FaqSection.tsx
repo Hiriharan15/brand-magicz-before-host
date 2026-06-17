@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { useState } from 'react';
 import { Plus, Minus } from 'lucide-react';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 
 const FAQS = [
   {
@@ -43,7 +43,7 @@ export default function FaqSection() {
       {/* Ambient orb */}
       <div
         className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full pointer-events-none opacity-20"
-        style={{ background: 'radial-gradient(circle, rgba(212,175,55,0.15) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(circle, rgba(255, 214, 39,0.15) 0%, transparent 70%)' }}
       />
       {/* Grid dots */}
       <div
@@ -86,8 +86,8 @@ export default function FaqSection() {
                 background: openIndex === i
                   ? 'linear-gradient(140deg,#1c1a14,#0f0d0a)'
                   : 'rgba(255,255,255,0.03)',
-                border: `1px solid ${openIndex === i ? 'rgba(212,175,55,0.35)' : 'rgba(255,255,255,0.07)'}`,
-                boxShadow: openIndex === i ? '0 8px 40px rgba(212,175,55,0.08)' : 'none',
+                border: `1px solid ${openIndex === i ? 'rgba(255, 214, 39,0.35)' : 'rgba(255,255,255,0.07)'}`,
+                boxShadow: openIndex === i ? '0 8px 40px rgba(255, 214, 39,0.08)' : 'none',
               }}
             >
               <button
@@ -124,7 +124,7 @@ export default function FaqSection() {
                     {/* Gold top rule inside */}
                     <div
                       className="mx-7 h-px mb-0"
-                      style={{ background: 'rgba(212,175,55,0.15)' }}
+                      style={{ background: 'rgba(255, 214, 39,0.15)' }}
                     />
                     <p className="px-7 pt-5 pb-7 text-sm leading-relaxed"
                       style={{ color: 'rgba(255,255,255,0.55)' }}>

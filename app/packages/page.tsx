@@ -8,19 +8,25 @@ import { ArrowRight, Sparkles, Zap, Globe, Share2, BarChart3, Video, Crown, Chec
 
 export default function PackagesPage() {
   return (
-    <main className="min-h-screen bg-[#fafafa] text-neutral-900 selection:bg-[#D4AF37]/30">
+    <main className="min-h-screen bg-[#fafafa] text-neutral-900 selection:bg-[#ffd627]/30">
       {/* HERO SECTION - REFINED WHITE */}
       <section className="relative pt-48 pb-24 px-6 overflow-hidden bg-[#fafafa]">
         <div className="absolute inset-0 pointer-events-none" style={{
-          background: `radial-gradient(circle at 50% 0%, rgba(212,175,55,0.08) 0%, transparent 70%)`
+          background: `radial-gradient(circle at 50% 0%, rgba(255, 214, 39,0.08) 0%, transparent 70%)`
         }} />
         <div className="max-w-7xl mx-auto text-center relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
           >
-            <span className="inline-flex items-center gap-2.5 px-6 py-2 rounded-full text-[10px] font-black uppercase tracking-[0.4em] mb-10 border border-neutral-200 bg-white text-neutral-500 shadow-sm">
-              Subscription Ecosystems
+            <span 
+              className="inline-flex items-center gap-2.5 px-5 py-2 rounded-full text-[11px] font-semibold uppercase tracking-[0.2em] mb-10 text-white"
+              style={{
+                background: 'linear-gradient(135deg,#ffd627,#ccab1f)',
+                boxShadow: '0 0 30px rgba(255, 214, 39,0.35)',
+              }}
+            >
+              ✦ Subscription Ecosystems
             </span>
           </motion.div>
           <motion.h1
@@ -29,7 +35,7 @@ export default function PackagesPage() {
             transition={{ delay: 0.1 }}
             className="text-6xl md:text-[7.5rem] font-black tracking-tighter mb-8 text-[#050505] leading-[0.85]"
           >
-            Fuel Your <span className="text-[#D4AF37]">Growth.</span>
+            Fuel Your <span className="shimmer-gold-dark">Growth.</span>
           </motion.h1>
           <motion.p
             initial={{ opacity: 0 }}
@@ -44,11 +50,11 @@ export default function PackagesPage() {
 
       {/* CATEGORIES GRID - REFINED DARK FULL BLEED */}
       <section className="px-6 md:px-12 py-32 bg-[#050505] relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#D4AF37]/5 blur-[150px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[800px] h-[800px] bg-[#ffd627]/5 blur-[150px] pointer-events-none" />
         <div className="max-w-[1600px] mx-auto relative z-10">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16">
              <div>
-                <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.5em] mb-4 block">Core Offerings</span>
+                <span className="text-[#ffd627] text-[10px] font-black uppercase tracking-[0.5em] mb-4 block">Core Offerings</span>
                 <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-white">Ecosystems.</h2>
              </div>
              <p className="text-white/40 max-w-md font-medium text-sm">Choose the dedicated engine that matches your immediate growth goals.</p>
@@ -56,10 +62,10 @@ export default function PackagesPage() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
             {packagesData.map((category, idx) => {
-              let grad = "from-[#111111] to-[#050505] border-[#D4AF37]/20";
+              let grad = "from-[#0f0f0f] to-[#050505] border-[#ffd627]/20";
               let iconBg = "bg-white/5";
               let iconColor = "text-white";
-              let hoverBorder = "hover:border-[#D4AF37]/50";
+              let hoverBorder = "hover:border-[#ffd627]/50";
 
               if (category.id === 'social') {
                 grad = "from-[#1a1025] to-[#0a0510] border-purple-500/30";
@@ -124,7 +130,7 @@ export default function PackagesPage() {
                         </p>
                       </div>
 
-                      <div className="flex items-center gap-3 text-[#D4AF37] font-black text-[9px] uppercase tracking-[0.5em] opacity-0 group-hover:opacity-100 translate-x-[-15px] group-hover:translate-x-0 transition-all duration-500">
+                      <div className="flex items-center gap-3 text-[#ffd627] font-black text-[9px] uppercase tracking-[0.5em] opacity-0 group-hover:opacity-100 translate-x-[-15px] group-hover:translate-x-0 transition-all duration-500">
                          View Strategy <ArrowRight size={14} />
                       </div>
                     </div>
@@ -144,17 +150,17 @@ export default function PackagesPage() {
                 {
                   title: "Pause or Cancel Anytime",
                   desc: "Total flexibility for your brand cycles. No long-term contracts, just results.",
-                  icon: <RefreshCw size={24} className="text-[#D4AF37]" />
+                  icon: <RefreshCw size={24} className="text-[#ffd627]" />
                 },
                 {
                   title: "Unlimited Requests",
                   desc: "Fill your queue with as many tasks as you need. We work through them daily.",
-                  icon: <MousePointer2 size={24} className="text-[#D4AF37]" />
+                  icon: <MousePointer2 size={24} className="text-[#ffd627]" />
                 },
                 {
                   title: "Fixed Monthly Rate",
                   desc: "Predictable billing with zero surprises. Full agency power at a fraction of the cost.",
-                  icon: <ShieldCheck size={24} className="text-[#D4AF37]" />
+                  icon: <ShieldCheck size={24} className="text-[#ffd627]" />
                 }
               ].map((benefit, i) => (
                 <div key={i} className="group">
@@ -171,10 +177,10 @@ export default function PackagesPage() {
 
       {/* HOW IT WORKS - FULL BLEED DARK */}
       <section className="px-6 md:px-12 py-32 bg-[#050505] text-white relative overflow-hidden">
-         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#D4AF37]/5 blur-[120px]" />
+         <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#ffd627]/5 blur-[120px]" />
          <div className="max-w-7xl mx-auto relative z-10">
             <div className="mb-24">
-               <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.5em] mb-6 block">The Workflow</span>
+               <span className="text-[#ffd627] text-[10px] font-black uppercase tracking-[0.5em] mb-6 block">The Workflow</span>
                <h2 className="text-5xl md:text-7xl font-black tracking-tighter leading-none">Brand on Autopilot.</h2>
             </div>
             
@@ -185,7 +191,7 @@ export default function PackagesPage() {
                  { step: "03", title: "Scale Up", desc: "Receive high-quality deliverables within 48-72 hours. Repeat endlessly." }
                ].map((item, i) => (
                  <div key={i} className="relative group">
-                    <span className="text-xs font-black text-[#D4AF37] mb-6 block tracking-widest">{item.step}</span>
+                    <span className="text-xs font-black text-[#ffd627] mb-6 block tracking-widest">{item.step}</span>
                     <h3 className="text-2xl font-black mb-4 relative z-10 tracking-tighter">{item.title}</h3>
                     <p className="text-white/40 text-sm leading-relaxed relative z-10 font-medium">{item.desc}</p>
                  </div>
@@ -196,18 +202,18 @@ export default function PackagesPage() {
 
       {/* BRAND MASTER SECTION - INTEGRATED */}
       <section className="px-6 md:px-12 max-w-7xl mx-auto py-32">
-         <div className="relative p-12 md:p-20 rounded-3xl bg-[#050505] border border-[#D4AF37]/20 overflow-hidden shadow-2xl">
-            <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#D4AF37]/10 rounded-full blur-[120px]" />
+         <div className="relative p-12 md:p-20 rounded-3xl bg-[#050505] border border-[#ffd627]/20 overflow-hidden shadow-2xl">
+            <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#ffd627]/10 rounded-full blur-[120px]" />
             <div className="relative z-10 grid lg:grid-cols-2 gap-20 items-center">
                <div className="space-y-10">
                   <div className="flex items-center gap-4">
-                     <div className="w-8 h-[2px] bg-[#D4AF37]" />
-                     <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.6em]">The Ultimate Ecosystem</span>
+                     <div className="w-8 h-[2px] bg-[#ffd627]" />
+                     <span className="text-[#ffd627] text-[10px] font-black uppercase tracking-[0.6em]">The Ultimate Ecosystem</span>
                   </div>
                   <div className="space-y-6">
                     <h3 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.8] text-white">
                       Brand <br />
-                      <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D4AF37] via-[#F5E17A] to-[#D4AF37]">Master.</span>
+                      <span className="shimmer-gold">Master.</span>
                     </h3>
                     <p className="text-white/40 text-lg leading-relaxed max-w-md font-medium">
                        Our most exclusive monthly partnership. A fully embedded creative department built to scale your legacy.
@@ -215,15 +221,19 @@ export default function PackagesPage() {
                   </div>
                   <button 
                      onClick={() => window.location.href = '/contact?subject=Brand%20Master&intent=elite-partnership&source=packages'}
-                     className="px-12 py-5 rounded-xl bg-[#D4AF37] text-black font-black text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-black transition-colors"
+                     className="px-12 py-5 rounded-full text-black font-black text-[10px] uppercase tracking-[0.4em] hover:scale-[1.04] active:scale-95 transition-all"
+                     style={{
+                       background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+                       boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+                     }}
                   >
                      Secure Master Status
                   </button>
                </div>
                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {brandMasterPackage.features.map((feat, i) => (
-                    <div key={i} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#D4AF37]/30 transition-colors group/feat">
-                       <CheckCircle2 size={16} className="text-[#D4AF37] mb-3 group-hover/feat:scale-110 transition-transform" />
+                    <div key={i} className="p-5 rounded-2xl bg-white/[0.02] border border-white/5 hover:border-[#ffd627]/30 transition-colors group/feat">
+                       <CheckCircle2 size={16} className="text-[#ffd627] mb-3 group-hover/feat:scale-110 transition-transform" />
                        <p className="text-[9px] font-black uppercase tracking-[0.2em] text-white/40 group-hover/feat:text-white transition-colors">{feat}</p>
                     </div>
                   ))}
@@ -237,8 +247,8 @@ export default function PackagesPage() {
         <div className="max-w-7xl mx-auto">
            <div className="grid lg:grid-cols-2 gap-24 items-center">
               <div>
-                 <span className="text-[#D4AF37] text-[10px] font-black uppercase tracking-[0.5em] mb-6 block">The Advantage</span>
-                 <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-10 leading-[0.9]">Subscription vs. <br /><span className="text-[#D4AF37]">Traditional.</span></h2>
+                 <span className="text-[#ffd627] text-[10px] font-black uppercase tracking-[0.5em] mb-6 block">The Advantage</span>
+                 <h2 className="text-5xl md:text-6xl font-black tracking-tighter mb-10 leading-[0.9]">Subscription vs. <br /><span className="text-[#ffd627]">Traditional.</span></h2>
                  <p className="text-neutral-500 text-lg leading-relaxed font-medium mb-12">
                     Modernizing the creative process. Faster, cheaper, and exponentially more effective than legacy agency models.
                  </p>
@@ -248,9 +258,9 @@ export default function PackagesPage() {
                       { title: "Insane Velocity", desc: "We ship daily. Your brand evolves at the speed of the digital market." },
                       { title: "Psychological Edge", desc: "We don't just 'design'. We engineer psychological brand ecosystems." }
                     ].map((adv, i) => (
-                      <div key={i} className="flex gap-6 p-8 rounded-2xl bg-white border border-neutral-100 hover:border-[#D4AF37]/30 transition-all">
+                      <div key={i} className="flex gap-6 p-8 rounded-2xl bg-white border border-neutral-100 hover:border-[#ffd627]/30 transition-all">
                          <div className="w-10 h-10 rounded-xl bg-[#fafafa] flex items-center justify-center border border-neutral-100 shrink-0">
-                            <CheckCircle2 size={20} className="text-[#D4AF37]" />
+                            <CheckCircle2 size={20} className="text-[#ffd627]" />
                          </div>
                          <div>
                             <h4 className="text-lg font-black mb-2 tracking-tighter">{adv.title}</h4>
@@ -270,7 +280,7 @@ export default function PackagesPage() {
                     <span className="text-xs font-bold px-4 py-1.5 rounded-md bg-green-50 text-green-600">High-Growth</span>
                  </div>
                  <div className="pt-8">
-                    <h4 className="text-6xl font-black tracking-tighter text-[#D4AF37] mb-4">40% Less</h4>
+                    <h4 className="text-6xl font-black tracking-tighter text-[#ffd627] mb-4">40% Less</h4>
                     <p className="text-neutral-500 text-sm font-medium leading-relaxed">
                        Average cost savings for our partners compared to full-service agency retainers.
                     </p>
@@ -284,7 +294,7 @@ export default function PackagesPage() {
       <section className="px-6 md:px-12 py-32 bg-white border-t border-neutral-100">
         <div className="max-w-4xl mx-auto">
            <div className="flex flex-col mb-16">
-              <HelpCircle className="text-[#D4AF37] mb-6" size={32} />
+              <HelpCircle className="text-[#ffd627] mb-6" size={32} />
               <h2 className="text-4xl md:text-5xl font-black tracking-tighter text-[#050505]">Common Questions</h2>
            </div>
            <div className="space-y-6">
@@ -305,13 +315,17 @@ export default function PackagesPage() {
 
       {/* FOOTER CTA - FULL BLEED DARK */}
       <section className="px-6 py-40 text-center relative bg-[#050505] text-white overflow-hidden">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#D4AF37]/5 blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#ffd627]/5 blur-[120px] pointer-events-none" />
         <div className="max-w-4xl mx-auto relative z-10 space-y-12">
-          <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9]">Ready to <br /><span className="text-[#D4AF37]">Dominate?</span></h2>
+          <h2 className="text-6xl md:text-8xl font-black tracking-tighter leading-[0.9]">Ready to <br /><span className="text-[#ffd627]">Dominate?</span></h2>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-8">
              <button 
                 onClick={() => window.location.href = '/contact?intent=consultation'}
-                className="px-12 py-5 rounded-xl bg-[#D4AF37] text-black font-black text-[10px] uppercase tracking-[0.4em] hover:bg-white hover:text-black transition-colors"
+                className="px-12 py-5 rounded-full text-black font-black text-[10px] uppercase tracking-[0.4em] hover:scale-[1.04] active:scale-95 transition-all"
+                style={{
+                  background: 'linear-gradient(135deg, #ffd627 0%, #ffe57a 50%, #ccab1f 100%)',
+                  boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+                }}
              >
                 Secure Discovery Call
              </button>

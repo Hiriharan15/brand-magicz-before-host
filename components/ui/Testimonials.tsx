@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useRef } from 'react';
 import { Star, Quote } from 'lucide-react';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 
 const TESTIMONIALS = [
   {
@@ -59,12 +59,12 @@ export default function Testimonials() {
   return (
     <section
       className="py-32 relative overflow-hidden"
-      style={{ background: 'linear-gradient(180deg,#0a0806 0%,#111008 100%)' }}
+      style={{ background: 'linear-gradient(180deg,#0f0f0f 0%,#111008 100%)' }}
     >
       {/* Ambient gold glow */}
       <div
         className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] rounded-full pointer-events-none"
-        style={{ background: 'radial-gradient(ellipse, rgba(212,175,55,0.08) 0%, transparent 70%)' }}
+        style={{ background: 'radial-gradient(ellipse, rgba(255, 214, 39,0.08) 0%, transparent 70%)' }}
       />
 
       <div className="max-w-7xl mx-auto px-6 md:px-12">
@@ -108,9 +108,9 @@ export default function Testimonials() {
                 background: t.dark
                   ? 'linear-gradient(140deg,#1c1a14,#0f0d0a)'
                   : 'rgba(255,255,255,0.04)',
-                border: `1px solid rgba(212,175,55,${t.dark ? '0.25' : '0.1'})`,
+                border: `1px solid rgba(255, 214, 39,${t.dark ? '0.25' : '0.1'})`,
                 boxShadow: t.dark
-                  ? '0 20px 50px rgba(0,0,0,0.4), inset 0 0 60px rgba(212,175,55,0.03)'
+                  ? '0 20px 50px rgba(0,0,0,0.4), inset 0 0 60px rgba(255, 214, 39,0.03)'
                   : '0 8px 32px rgba(0,0,0,0.3)',
               }}
             >
@@ -138,20 +138,20 @@ export default function Testimonials() {
               <div className="flex items-center gap-4">
                 <div
                   className="w-11 h-11 rounded-full flex items-center justify-center text-black text-xs font-extrabold shrink-0"
-                  style={{ background: 'linear-gradient(135deg,#D4AF37,#9A7D1C)' }}
+                  style={{ background: 'linear-gradient(135deg,#ffd627,#ccab1f)' }}
                 >
                   {t.initials}
                 </div>
                 <div>
                   <p className="font-bold text-sm text-white">{t.name}</p>
-                  <p className="text-xs" style={{ color: 'rgba(212,175,55,0.6)' }}>{t.role}</p>
+                  <p className="text-xs" style={{ color: 'rgba(255, 214, 39,0.6)' }}>{t.role}</p>
                 </div>
               </div>
 
               {/* Gold bottom accent */}
               <div
                 className="absolute bottom-0 left-0 right-0 h-0.5"
-                style={{ background: `linear-gradient(90deg,transparent,rgba(212,175,55,0.4),transparent)` }}
+                style={{ background: `linear-gradient(90deg,transparent,rgba(255, 214, 39,0.4),transparent)` }}
               />
             </motion.div>
           ))}
@@ -163,7 +163,7 @@ export default function Testimonials() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           className="text-center text-xs mt-8 tracking-widest"
-          style={{ color: 'rgba(212,175,55,0.4)' }}
+          style={{ color: 'rgba(255, 214, 39,0.4)' }}
         >
           ← drag to explore →
         </motion.p>

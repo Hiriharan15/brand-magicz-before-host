@@ -8,8 +8,8 @@ import StrategicPartnerships from '@/components/ui/StrategicPartnerships';
 import ProblemSolution from '@/components/ui/ProblemSolution';
 import AuthorityMarquee from '@/components/ui/AuthorityMarquee';
 
-const GOLD = '#D4AF37';
-const INK = '#16120c';
+const GOLD = '#ffd627';
+const INK = '#0f0f0f';
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 const SPRING = { type: 'spring', damping: 25, stiffness: 120 } as const;
 
@@ -48,25 +48,25 @@ const heroScaleUp = (delay = 0) => ({
 const principles = [
   {
     eyebrow: 'Vision',
-    title: 'Make ambitious brands feel instantly trusted.',
+    title: 'To see every corporate, personal, and product brand stand out with an undeniable, distinct identity.',
     description:
-      'To engineer the psychological logic that turns business ambition into brand magic.',
+      'Through psychological branding, we aim to build instant recognition and permanent mental impact, so your brand is remembered in a single line.',
     icon: Target,
     image: '/about page/about header.png',
   },
   {
     eyebrow: 'Mission',
-    title: 'Turn strategy into a complete visual operating system.',
+    title: 'To empower businesses to crush competition through unique, minimalist branding.',
     description:
-      ' Our mission is to engineer the brilliant logic and breathtaking design that brings brand magic to life, empowering visionary companies to naturally attract and inspire the audiences they serve.',
+      'We strip away the market noise to build immediate trust, establish clear core values, and create bold brand personas that connect with audiences instantly—without confusion.',
     icon: BrainCircuit,
     image: '/about page/mission.png',
   },
   {
     eyebrow: 'Purpose',
-    title: 'Help good businesses stop looking unfinished.',
+    title: 'Every business has the DNA to become a legendary global brand.',
     description:
-      'We believe that behind every passionate business is a spark of magic waiting to be revealed. Our purpose is to use the power of human understanding and design to illuminate that spark for the world to see.',
+      'Most companies lose money in short-term marketing because they run after quick sales without building a foundation. We exist to stop that leakage. We use calculated, data-driven positioning to transform local businesses into premium, trusted brands.',
     icon: Sparkles,
     image: '/about page/perpose.png',
   },
@@ -120,7 +120,7 @@ export default function AboutPage() {
 
   return (
     <main
-      className="min-h-screen overflow-hidden text-[#16120c]"
+      className="min-h-screen overflow-hidden text-[#0f0f0f]"
       style={{
         background: '#ffffff',
       }}
@@ -144,10 +144,14 @@ export default function AboutPage() {
             <div>
               <motion.p
                 {...fadeUp(0)}
-                className="mb-6 inline-flex rounded-full border border-black/10 bg-neutral-50 px-5 py-2 text-xs font-black uppercase tracking-[0.2em] shadow-[0_12px_35px_rgba(22,18,12,0.08)]"
-                style={{ color: GOLD }}
+                className="mb-6 inline-flex rounded-full text-xs font-black uppercase tracking-[0.2em] text-white"
+                style={{
+                  background: 'linear-gradient(135deg,#ffd627,#ccab1f)',
+                  padding: '8px 20px',
+                  boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
+                }}
               >
-                About Brand Magicz
+                ✦ About Brand Magicz
               </motion.p>
 
               <motion.h1
@@ -155,7 +159,7 @@ export default function AboutPage() {
                 className="mb-6 text-[clamp(2.4rem,5.5vw,3.5rem)] font-black leading-[1.05] tracking-tight"
               >
                 We build<br></br>world-class brands on visual ecosystems that{' '}
-                <span style={{ color: GOLD }}>dominate the market.</span>
+                <span className="shimmer-gold-dark">dominate the market.</span>
               </motion.h1>
 
               <motion.p
@@ -169,7 +173,7 @@ export default function AboutPage() {
             {/* ── Right: Header Image ── */}
             <motion.div
               {...fadeUp(0.1)}
-              className="overflow-hidden rounded-[32px] border border-black/10 bg-[#16120c] p-3 shadow-[0_30px_80px_rgba(22,18,12,0.22)]"
+              className="overflow-hidden rounded-[32px] border border-black/10 bg-[#0f0f0f] p-3 shadow-[0_30px_80px_rgba(22,18,12,0.22)]"
             >
               <div className="relative aspect-[16/11] overflow-hidden rounded-[24px] bg-black">
                 <Image
@@ -187,7 +191,7 @@ export default function AboutPage() {
 
       <section
         className="relative px-4 pb-24 pt-16 sm:px-6 md:px-12"
-        style={{ background: 'linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #16120c 100%)' }}
+        style={{ background: 'linear-gradient(180deg, #ffffff 0%, #ffffff 40%, #0f0f0f 100%)' }}
       >
         <div className="relative z-10 mx-auto max-w-7xl">
           {/* ── Featured card: Vision ── */}
@@ -196,7 +200,7 @@ export default function AboutPage() {
             return (
               <motion.article
                 {...fadeUp(0)}
-                className="group relative mb-6 overflow-hidden rounded-[40px] bg-[#16120c]"
+                className="group relative mb-6 overflow-hidden rounded-[40px] bg-[#0f0f0f]"
                 style={{ boxShadow: '0 32px 80px rgba(0,0,0,0.18)' }}
               >
                 <div className="grid lg:grid-cols-2">
@@ -208,18 +212,18 @@ export default function AboutPage() {
                       sizes="(min-width: 1024px) 50vw, 100vw"
                       className="object-cover transition duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#16120c]/80 hidden lg:block" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#16120c] via-transparent to-transparent lg:hidden" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-transparent to-[#0f0f0f]/80 hidden lg:block" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#0f0f0f] via-transparent to-transparent lg:hidden" />
                   </div>
                   <div className="relative flex flex-col justify-center px-8 py-12 lg:px-16 lg:py-20">
                     <span
                       className="absolute right-6 top-6 text-[120px] font-black leading-none select-none lg:right-10 lg:top-8 lg:text-[180px]"
-                      style={{ color: 'rgba(212,175,55,0.07)' }}
+                      style={{ color: 'rgba(255, 214, 39,0.07)' }}
                     >
                       01
                     </span>
                     <div className="mb-8 flex items-center gap-4">
-                      <div className="grid h-12 w-12 place-items-center rounded-2xl" style={{ background: 'rgba(212,175,55,0.15)' }}>
+                      <div className="grid h-12 w-12 place-items-center rounded-2xl" style={{ background: 'rgba(255, 214, 39,0.15)' }}>
                         <VisionIcon className="h-6 w-6" style={{ color: GOLD }} />
                       </div>
                       <p className="text-xs font-black uppercase tracking-[0.25em]" style={{ color: GOLD }}>
@@ -252,8 +256,8 @@ export default function AboutPage() {
                   key={item.eyebrow}
                   {...fadeUp(0.08 + index * 0.08)}
                   className={`group relative flex flex-col overflow-hidden rounded-[40px] p-8 md:p-12 transition-all duration-500 hover:-translate-y-2 ${isDark
-                    ? 'bg-[#16120c] text-white'
-                    : 'border border-black/10 bg-neutral-50 text-[#16120c]'
+                    ? 'bg-[#0f0f0f] text-white'
+                    : 'border border-black/10 bg-neutral-50 text-[#0f0f0f]'
                     }`}
                   style={{
                     boxShadow: isDark
@@ -264,7 +268,7 @@ export default function AboutPage() {
                   <span
                     className="absolute -right-4 -top-6 text-[160px] font-black leading-none select-none md:text-[200px]"
                     style={{
-                      color: isDark ? 'rgba(212,175,55,0.06)' : 'rgba(22,18,12,0.04)',
+                      color: isDark ? 'rgba(255, 214, 39,0.06)' : 'rgba(22,18,12,0.04)',
                     }}
                   >
                     {String(index + 2).padStart(2, '0')}
@@ -275,7 +279,7 @@ export default function AboutPage() {
                       <div
                         className="grid h-12 w-12 place-items-center rounded-2xl"
                         style={{
-                          background: isDark ? 'rgba(212,175,55,0.15)' : 'rgba(22,18,12,0.06)',
+                          background: isDark ? 'rgba(255, 214, 39,0.15)' : 'rgba(22,18,12,0.06)',
                         }}
                       >
                         <ItemIcon className="h-6 w-6" style={{ color: isDark ? GOLD : INK }} />
@@ -322,7 +326,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="relative bg-[#0d0b08] px-4 pb-28 pt-8 text-white sm:px-6 md:px-12">
+      <section className="relative bg-[#0f0f0f] px-4 pb-28 pt-8 text-white sm:px-6 md:px-12">
         <div className="mx-auto max-w-7xl">
           <div className="mb-12 text-center">
             <motion.div {...fadeUp(0)}>
@@ -342,7 +346,7 @@ export default function AboutPage() {
                 {...fadeUp(index * 0.06)}
                 className="group overflow-hidden rounded-[30px] border border-white/10 bg-white/[0.06] p-4 backdrop-blur transition-transform duration-500 hover:-translate-y-2"
               >
-                <div className="relative mb-6 aspect-[4/4.5] overflow-hidden rounded-[24px] bg-[#16120c]">
+                <div className="relative mb-6 aspect-[4/4.5] overflow-hidden rounded-[24px] bg-[#0f0f0f]">
                   <Image
                     src={member.image}
                     alt={member.name}

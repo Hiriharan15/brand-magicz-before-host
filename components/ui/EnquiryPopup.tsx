@@ -5,8 +5,8 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, Send, Loader2 } from 'lucide-react';
 import { sendContactEmail } from '@/app/contact/actions';
 
-const GOLD = '#D4AF37';
-const GOLD_DARK = '#9A7D1C';
+const GOLD = '#ffd627';
+const GOLD_DARK = '#ccab1f';
 
 export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -60,9 +60,9 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             className="fixed left-1/2 top-1/2 z-[101] w-full max-w-md -translate-x-1/2 -translate-y-1/2 p-4 sm:p-6"
           >
-            <div className="relative overflow-hidden rounded-3xl border border-neutral-800 bg-[#0a0806] shadow-2xl">
+            <div className="relative overflow-hidden rounded-3xl border border-neutral-800 bg-[#0f0f0f] shadow-2xl">
               {/* Background Glow */}
-              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#D4AF37]/10 blur-[80px]" />
+              <div className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-[#ffd627]/10 blur-[80px]" />
               
               <button
                 onClick={onClose}
@@ -72,7 +72,7 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
               </button>
 
               <div className="relative z-10 p-6 sm:p-8">
-                <h3 className="mb-2 text-2xl font-black text-white">Start Your <span className="text-[#D4AF37]">Project</span></h3>
+                <h3 className="mb-2 text-2xl font-black text-white">Start Your <span className="text-[#ffd627]">Project</span></h3>
                 <p className="mb-8 text-sm text-neutral-400">Fill out your details and we will get back to you immediately.</p>
 
                 {success ? (
@@ -95,7 +95,7 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
                         required
                         type="text"
                         name="name"
-                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#D4AF37] focus:bg-white/10"
+                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#ffd627] focus:bg-white/10"
                         placeholder="John Doe"
                       />
                     </div>
@@ -105,7 +105,7 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
                         required
                         type="email"
                         name="email"
-                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#D4AF37] focus:bg-white/10"
+                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#ffd627] focus:bg-white/10"
                         placeholder="john@example.com"
                       />
                     </div>
@@ -115,7 +115,7 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
                         required
                         type="tel"
                         name="phone"
-                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#D4AF37] focus:bg-white/10"
+                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#ffd627] focus:bg-white/10"
                         placeholder="+1 (234) 567-890"
                       />
                     </div>
@@ -124,7 +124,7 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
                       <input
                         type="text"
                         name="businessName"
-                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#D4AF37] focus:bg-white/10"
+                        className="w-full rounded-xl border border-neutral-800 bg-white/5 px-4 py-3 text-sm text-white outline-none transition-all focus:border-[#ffd627] focus:bg-white/10"
                         placeholder="Your Company Ltd"
                       />
                     </div>
@@ -134,10 +134,10 @@ export default function EnquiryPopup({ isOpen, onClose }: { isOpen: boolean; onC
                     <button
                       type="submit"
                       disabled={isSubmitting}
-                      className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl px-6 py-4 text-sm font-bold text-black transition-all hover:scale-[1.02] active:scale-[0.98] disabled:opacity-70 disabled:hover:scale-100"
+                      className="mt-4 flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-sm font-bold text-black transition-all hover:scale-[1.04] active:scale-95 disabled:opacity-70 disabled:hover:scale-100"
                       style={{
-                        background: `linear-gradient(135deg, ${GOLD}, ${GOLD_DARK})`,
-                        boxShadow: '0 4px 20px rgba(212,175,55,0.25)',
+                        background: `linear-gradient(135deg, ${GOLD} 0%, #ffe57a 50%, ${GOLD_DARK} 100%)`,
+                        boxShadow: '0 4px 14px rgba(255, 214, 39, 0.25)',
                       }}
                     >
                       {isSubmitting ? <Loader2 size={18} className="animate-spin" /> : 'Submit Enquiry'}

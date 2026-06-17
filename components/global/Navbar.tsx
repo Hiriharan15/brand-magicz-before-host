@@ -8,7 +8,7 @@ import { Menu, X } from 'lucide-react';
 import Image from 'next/image';
 import EnquiryPopup from '../ui/EnquiryPopup';
 
-const GOLD = '#D4AF37';
+const GOLD = '#ffd627';
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const navLinks = [
@@ -53,7 +53,7 @@ export default function Navbar() {
           className="mx-auto flex h-[76px] max-w-7xl items-center justify-between rounded-full border px-5 shadow-[0_18px_60px_rgba(0,0,0,0.28)] sm:px-7 md:px-10"
           style={{
             background: 'rgba(10,8,20,0.85)',
-            borderColor: 'rgba(212,175,55,0.25)',
+            borderColor: 'rgba(255, 214, 39,0.25)',
             backdropFilter: 'blur(24px) saturate(170%)',
             WebkitBackdropFilter: 'blur(24px) saturate(170%)',
           }}
@@ -97,7 +97,7 @@ export default function Navbar() {
                   {!isActive && (
                     <span
                       className="absolute -bottom-0.5 left-0 right-0 h-px origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100"
-                      style={{ background: 'rgba(212,175,55,0.5)' }}
+                      style={{ background: 'rgba(255, 214, 39,0.5)' }}
                     />
                   )}
                 </Link>
@@ -108,12 +108,10 @@ export default function Navbar() {
           <div className="hidden md:block">
             <button
               onClick={() => setIsEnquiryOpen(true)}
-              className="relative rounded-full px-5 py-2.5 text-sm font-semibold transition-all duration-300 hover:scale-105"
+              className="btn-gold-glow relative rounded-full px-5 py-2.5 text-sm font-bold text-black transition-all duration-300 hover:scale-[1.04] active:scale-95"
               style={{
-                background: 'rgba(212,175,55,0.18)',
-                border: '1.5px solid rgba(212,175,55,0.5)',
-                color: GOLD,
-                backdropFilter: 'blur(8px)',
+                background: `linear-gradient(135deg, ${GOLD} 0%, #ffe57a 50%, #ccab1f 100%)`,
+                boxShadow: `0 4px 14px rgba(255, 214, 39, 0.25)`,
               }}
             >
               Enquiry Now
@@ -147,7 +145,7 @@ export default function Navbar() {
               background: 'rgba(10,8,20,0.72)',
               backdropFilter: 'blur(24px) saturate(180%)',
               WebkitBackdropFilter: 'blur(24px) saturate(180%)',
-              border: '1px solid rgba(212,175,55,0.2)',
+              border: '1px solid rgba(255, 214, 39,0.2)',
               boxShadow: '0 20px 60px rgba(0,0,0,0.4)',
             }}
           >
@@ -165,7 +163,7 @@ export default function Navbar() {
                     className="flex items-center rounded-xl px-4 py-3 text-base font-medium transition-colors duration-200"
                     style={{
                       color: pathname === link.href ? GOLD : 'rgba(255,255,255,0.8)',
-                      background: pathname === link.href ? 'rgba(212,175,55,0.1)' : 'transparent',
+                      background: pathname === link.href ? 'rgba(255, 214, 39,0.1)' : 'transparent',
                     }}
                   >
                     {link.name}
@@ -173,18 +171,18 @@ export default function Navbar() {
                 </motion.div>
               ))}
 
-              <div className="my-2 h-px" style={{ background: 'rgba(212,175,55,0.15)' }} />
+              <div className="my-2 h-px" style={{ background: 'rgba(255, 214, 39,0.15)' }} />
 
               <button
                 onClick={() => {
                   setMobileOpen(false);
                   setIsEnquiryOpen(true);
                 }}
-                className="mx-2 mb-2 mt-1 rounded-xl px-6 py-3 text-center text-sm font-bold transition-all"
+                className="mx-2 mb-2 mt-1 rounded-full px-6 py-3 text-center text-sm font-bold transition-all hover:scale-[1.04] active:scale-95"
                 style={{
-                  background: 'linear-gradient(135deg,#D4AF37,#9A7D1C)',
+                  background: `linear-gradient(135deg, ${GOLD} 0%, #ffe57a 50%, #ccab1f 100%)`,
                   color: '#000',
-                  boxShadow: '0 8px 24px rgba(212,175,55,0.35)',
+                  boxShadow: `0 4px 14px rgba(255, 214, 39, 0.25)`,
                 }}
               >
                 Enquiry Now
